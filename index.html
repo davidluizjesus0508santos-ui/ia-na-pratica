@@ -4,150 +4,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="IA na Prática 3.0: aprenda sobre inteligência artificial e tecnologia.">
 <title>IA na Prática 3.0</title>
-<style>
-:root {
-  --bg:#07111f;
-  --panel:#101e31;
-  --panel2:#14263d;
-  --blue:#3185ff;
-  --cyan:#36d5ed;
-  --text:#f4f7fc;
-  --muted:#a5b4c9;
-  --border:rgba(255,255,255,.1);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  line-height:1.6;
-}
-header{
-  position:sticky;top:0;z-index:10;
-  background:#091525ee;
-  border-bottom:1px solid var(--border);
-  padding:15px 6%;
-  display:flex;justify-content:space-between;
-  align-items:center;gap:15px;flex-wrap:wrap;
-}
-.logo{font-size:21px;font-weight:bold}
-.logo span{color:var(--cyan)}
-nav{display:flex;gap:18px;flex-wrap:wrap}
-nav a{color:var(--muted);text-decoration:none;font-size:14px}
-nav a:hover{color:var(--cyan)}
-.hero{
-  padding:90px 7%;
-  text-align:center;
-  background:radial-gradient(ellipse at top,#153968 0%,#07111f 65%);
-}
-.tag{
-  color:var(--cyan);
-  letter-spacing:3px;
-  font-size:12px;
-  font-weight:bold;
-}
-h1{font-size:clamp(35px,7vw,65px);line-height:1.1;margin:20px 0}
-h1 span{color:var(--cyan)}
-.hero p{max-width:650px;margin:0 auto 28px;color:var(--muted)}
-.btn{
-  display:inline-block;padding:13px 23px;
-  background:var(--blue);color:white;
-  text-decoration:none;border-radius:9px;
-  font-weight:bold;border:0;cursor:pointer;
-}
-.btn:hover{filter:brightness(1.15)}
-section{padding:65px 7%}
-.section-title{text-align:center;margin-bottom:35px}
-.section-title h2{font-size:32px}
-.section-title p{color:var(--muted);margin-top:8px}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:18px;
-}
-.card{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:15px;padding:24px;
-  transition:.2s;
-}
-.card:hover{transform:translateY(-4px);border-color:var(--blue)}
-.card .symbol{font-size:30px;margin-bottom:12px}
-.card h3{margin-bottom:9px}
-.card p{color:var(--muted);font-size:14px}
-.ai-section{background:#0b192b}
-.ai-container{max-width:800px;margin:auto}
-.chat{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:15px;padding:18px;
-  height:350px;overflow-y:auto;margin:20px 0;
-}
-.message{
-  padding:12px 15px;border-radius:12px;
-  margin-bottom:12px;max-width:88%;
-  white-space:pre-wrap;
-}
-.bot{background:var(--panel2)}
-.user{background:#1768d1;margin-left:auto}
-.chat-form{display:flex;gap:10px}
-.chat-form input{
-  flex:1;min-width:0;padding:14px;
-  border:1px solid #294765;border-radius:9px;
-  background:var(--panel);color:white;
-  outline:none;
-}
-.chat-form input:focus{border-color:var(--cyan)}
-.clear{
-  margin-top:12px;background:transparent;
-  color:var(--cyan);border:0;cursor:pointer;
-}
-.tool-list{display:grid;gap:15px}
-.tool-list input,.tool-list textarea{
-  width:100%;padding:13px;border-radius:9px;
-  border:1px solid var(--border);
-  background:var(--panel);color:white;
-  margin:8px 0;
-}
-.result{
-  padding:15px;background:var(--panel2);
-  border-radius:9px;margin-top:12px;
-  white-space:pre-wrap;
-}
-.quiz-box{
-  max-width:650px;margin:auto;
-  background:var(--panel);padding:25px;
-  border-radius:15px;border:1px solid var(--border);
-}
-.quiz-box button.option{
-  display:block;width:100%;text-align:left;
-  padding:13px;margin-top:10px;
-  border:1px solid var(--border);
-  background:var(--panel2);color:white;
-  border-radius:8px;cursor:pointer;
-}
-.quiz-box button.option:hover{border-color:var(--cyan)}
-footer{
-  text-align:center;padding:30px;
-  border-top:1px solid var(--border);
-  color:var(--muted);font-size:13px;
-}
-@media(max-width:600px){
-  header{justify-content:center}
-  nav{justify-content:center}
-  .hero{padding:65px 6%}
-  section{padding:48px 6%}
-  .chat-form{flex-wrap:wrap}
-  .chat-form input{flex-basis:100%}
-}
-</style>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
 <body>
 
-<header>
-  <div class="logo">IA na <span>Prática.</span></div>
+<header class="header">
+  <a href="#inicio" class="logo">IA na <span>Prática.</span></a>
   <nav>
     <a href="#inicio">Início</a>
     <a href="#aprenda">Aprenda</a>
@@ -160,7 +25,7 @@ footer{
 
 <main>
 <section class="hero" id="inicio">
-  <span class="tag">VERSÃO 3.0</span>
+  <span class="tag">PLATAFORMA EDUCACIONAL • 3.0</span>
   <h1>O futuro começa<br>com <span>conhecimento.</span></h1>
   <p>Explore a inteligência artificial, descubra novas tecnologias e transforme curiosidade em aprendizado.</p>
   <a href="#aprenda" class="btn">Começar a explorar</a>
@@ -168,29 +33,31 @@ footer{
 
 <section id="aprenda">
   <div class="section-title">
+    <span class="tag">CONHECIMENTO</span>
     <h2>Explore o conhecimento</h2>
-    <p>Aprenda conceitos importantes sobre tecnologia e inteligência artificial.</p>
+    <p>Descubra conceitos importantes do universo tecnológico.</p>
   </div>
+
   <div class="grid">
     <article class="card">
       <div class="symbol">🤖</div>
       <h3>Inteligência Artificial</h3>
-      <p>Entenda como máquinas conseguem interpretar informações e realizar tarefas.</p>
+      <p>Entenda como máquinas conseguem realizar tarefas inteligentes.</p>
     </article>
     <article class="card">
       <div class="symbol">🧠</div>
       <h3>Algoritmos</h3>
-      <p>Descubra como sequências de instruções ajudam a resolver problemas.</p>
+      <p>Descubra como instruções organizadas resolvem problemas.</p>
     </article>
     <article class="card">
       <div class="symbol">🔐</div>
       <h3>Segurança digital</h3>
-      <p>Aprenda sobre privacidade, senhas e responsabilidade na internet.</p>
+      <p>Aprenda sobre privacidade e responsabilidade na internet.</p>
     </article>
     <article class="card">
       <div class="symbol">💡</div>
       <h3>Criatividade</h3>
-      <p>Explore novas maneiras de utilizar a tecnologia para criar e aprender.</p>
+      <p>Explore novas maneiras de aprender e criar com tecnologia.</p>
     </article>
   </div>
 </section>
@@ -199,12 +66,16 @@ footer{
   <div class="section-title">
     <span class="tag">ASSISTENTE EDUCATIVO</span>
     <h2>Nossa IA</h2>
-    <p>Converse com o assistente do IA na Prática 3.0.</p>
+    <p>Converse com a assistente do IA na Prática.</p>
   </div>
+
   <div class="ai-container">
-    <div class="chat" id="chat">
-      <div class="message bot">Olá! Sou a assistente do IA na Prática 3.0. Pergunte sobre inteligência artificial, tecnologia ou estudos!</div>
+    <div class="chat" id="chat" aria-live="polite">
+      <div class="message bot">
+        Olá! Sou a assistente do IA na Prática 3.0. Como posso ajudar?
+      </div>
     </div>
+
     <form class="chat-form" id="chatForm">
       <input id="question" placeholder="Digite sua pergunta..." autocomplete="off" required>
       <button class="btn" type="submit">Enviar</button>
@@ -215,40 +86,47 @@ footer{
 
 <section id="laboratorio">
   <div class="section-title">
+    <span class="tag">MÃO NA MASSA</span>
     <h2>Laboratório de prompts</h2>
-    <p>Aprenda a construir instruções melhores para ferramentas de IA.</p>
+    <p>Crie instruções melhores para ferramentas de inteligência artificial.</p>
   </div>
-  <div class="tool-list">
-    <label for="topic">Qual é o assunto?</label>
-    <input id="topic" placeholder="Ex.: sistema solar">
-    <label for="details">O que você deseja descobrir?</label>
-    <textarea id="details" rows="3" placeholder="Ex.: explique de maneira simples para estudantes"></textarea>
-    <button class="btn" id="generate">Criar meu prompt</button>
+
+  <div class="tool-box">
+    <label for="topic">Assunto</label>
+    <input id="topic" placeholder="Ex.: Sistema solar">
+
+    <label for="details">O que deseja descobrir?</label>
+    <textarea id="details" rows="4" placeholder="Ex.: Explique de maneira simples, com exemplos."></textarea>
+
+    <button class="btn" id="generate" type="button">Criar meu prompt</button>
     <div class="result" id="promptResult">Seu prompt aparecerá aqui.</div>
-    <button class="btn" id="copyPrompt">Copiar prompt</button>
+    <button class="btn secondary" id="copyPrompt" type="button">Copiar prompt</button>
   </div>
 </section>
 
 <section id="quiz">
   <div class="section-title">
+    <span class="tag">DESAFIO</span>
     <h2>Quiz de tecnologia</h2>
     <p>Teste seus conhecimentos.</p>
   </div>
+
   <div class="quiz-box">
+    <p id="progress"></p>
     <h3 id="quizQuestion"></h3>
     <div id="options"></div>
-    <p id="feedback" style="margin-top:15px;color:var(--cyan)"></p>
-    <p id="score" style="margin-top:10px;color:var(--muted)"></p>
-    <button class="btn" id="next" style="margin-top:15px" hidden>Próxima questão</button>
+    <p id="feedback" aria-live="polite"></p>
+    <p id="score"></p>
+    <button class="btn" id="next" type="button" hidden>Próxima questão</button>
   </div>
 </section>
 
 <section id="sobre">
   <div class="section-title">
+    <span class="tag">NOSSA HISTÓRIA</span>
     <h2>Sobre o projeto</h2>
-    <p>Conhecimento, criatividade e tecnologia em um só lugar.</p>
   </div>
-  <div class="card" style="max-width:750px;margin:auto;text-align:center">
+  <div class="card about">
     <h3>IA na Prática 3.0</h3>
     <p>Um projeto educacional criado para aproximar estudantes do universo da inteligência artificial, incentivar a curiosidade e mostrar possibilidades de aprendizado com tecnologia.</p>
   </div>
@@ -256,160 +134,9 @@ footer{
 </main>
 
 <footer>
-  IA na Prática 3.0 · Educação e tecnologia.
+  <strong>IA na Prática 3.0</strong>
+  <p>Educação, criatividade e tecnologia.</p>
 </footer>
 
-<script>
-// ASSISTENTE EDUCATIVO
-const chat = document.getElementById("chat");
-const form = document.getElementById("chatForm");
-const question = document.getElementById("question");
-
-function addMessage(text,type){
-  const div=document.createElement("div");
-  div.className="message "+type;
-  div.textContent=text;
-  chat.appendChild(div);
-  chat.scrollTop=chat.scrollHeight;
-}
-
-function answer(q){
-  const text=q.toLowerCase();
-
-  if(text.includes("microlins"))
-    return "Microlins é uma rede de escolas de formação profissional que oferece cursos em áreas como tecnologia, informática e desenvolvimento pessoal.";
-
-  if(text.includes("inteligência artificial") || text.includes("o que é ia"))
-    return "Inteligência Artificial é uma tecnologia que permite que computadores realizem tarefas que normalmente exigiriam capacidades humanas, como interpretar informações e responder perguntas.";
-
-  if(text.includes("algoritmo"))
-    return "Um algoritmo é uma sequência organizada de instruções usada para resolver um problema ou realizar uma tarefa.";
-
-  if(text.includes("robótica"))
-    return "Robótica é a área que envolve o desenvolvimento e a utilização de robôs, combinando conhecimentos de mecânica, eletrônica e programação.";
-
-  if(text.includes("prompt"))
-    return "Um prompt é uma instrução ou pergunta enviada a uma ferramenta de inteligência artificial. Quanto mais claro e específico, melhor tende a ser o resultado.";
-
-  if(text.includes("segurança"))
-    return "Para navegar com segurança, use senhas fortes, não compartilhe informações pessoais e desconfie de links suspeitos.";
-
-  if(text.includes("olá") || text.includes("oi"))
-    return "Olá! Que bom ter você por aqui. Sou a assistente educativa do IA na Prática. O que deseja aprender?";
-
-  if(text.includes("obrigado") || text.includes("obrigada"))
-    return "Por nada! Continue explorando e aprendendo. Conhecimento se constrói um passo de cada vez.";
-
-  return "Ainda estou aprendendo sobre esse assunto! Posso explicar conceitos de inteligência artificial, algoritmos, prompts, robótica e segurança digital. Tente reformular sua pergunta.";
-}
-
-form.addEventListener("submit",e=>{
-  e.preventDefault();
-  const q=question.value.trim();
-  if(!q)return;
-  addMessage(q,"user");
-  question.value="";
-  setTimeout(()=>addMessage(answer(q),"bot"),300);
-});
-
-document.getElementById("clearChat").addEventListener("click",()=>{
-  chat.innerHTML="";
-  addMessage("Conversa reiniciada! Como posso ajudar?","bot");
-});
-
-// LABORATÓRIO
-document.getElementById("generate").addEventListener("click",()=>{
-  const topic=document.getElementById("topic").value.trim();
-  const details=document.getElementById("details").value.trim();
-  if(!topic || !details){
-    document.getElementById("promptResult").textContent="Preencha os dois campos primeiro.";
-    return;
-  }
-  document.getElementById("promptResult").textContent=
-  "Explique o assunto: "+topic+". "+details+". Organize a resposta com exemplos e uma conclusão.";
-});
-
-document.getElementById("copyPrompt").addEventListener("click",async()=>{
-  const value=document.getElementById("promptResult").textContent;
-  try{
-    await navigator.clipboard.writeText(value);
-    alert("Prompt copiado!");
-  }catch{
-    alert("Não foi possível copiar automaticamente. Selecione e copie o texto.");
-  }
-});
-
-// QUIZ
-const questions=[
- {q:"O que é Inteligência Artificial?",o:["Uma tecnologia que simula capacidades inteligentes","Um tipo de teclado","Um aplicativo de música"],a:0},
- {q:"O que é um algoritmo?",o:["Um computador","Uma sequência de instruções","Uma rede social"],a:1},
- {q:"O que é um prompt?",o:["Uma senha","Uma instrução enviada à IA","Um programa de edição"],a:1},
- {q:"Qual atitude ajuda na segurança digital?",o:["Compartilhar senhas","Abrir qualquer link","Usar senhas fortes"],a:2},
- {q:"O que estuda a robótica?",o:["Criação e utilização de robôs","Apenas fotografia","História antiga"],a:0}
-];
-
-let current=0;
-let points=0;
-let answered=false;
-
-function showQuestion(){
-  answered=false;
-  const item=questions[current];
-  document.getElementById("quizQuestion").textContent=
-  (current+1)+". "+item.q;
-  document.getElementById("options").innerHTML="";
-  document.getElementById("feedback").textContent="";
-  document.getElementById("score").textContent=
-  "Pontuação: "+points+"/"+questions.length;
-  document.getElementById("next").hidden=true;
-
-  item.o.forEach((option,index)=>{
-    const button=document.createElement("button");
-    button.className="option";
-    button.textContent=option;
-    button.addEventListener("click",()=>{
-      if(answered)return;
-      answered=true;
-      if(index===item.a){
-        points++;
-        document.getElementById("feedback").textContent="Resposta correta! Muito bem!";
-      }else{
-        document.getElementById("feedback").textContent=
-        "Não foi dessa vez. Resposta correta: "+item.o[item.a];
-      }
-      document.getElementById("score").textContent=
-      "Pontuação: "+points+"/"+questions.length;
-      document.getElementById("next").hidden=false;
-    });
-    document.getElementById("options").appendChild(button);
-  });
-}
-
-document.getElementById("next").addEventListener("click",()=>{
-  current++;
-  if(current>=questions.length){
-    document.getElementById("quizQuestion").textContent="Quiz concluído!";
-    document.getElementById("options").innerHTML="";
-    document.getElementById("feedback").textContent=
-    "Você acertou "+points+" de "+questions.length+" questões!";
-    document.getElementById("next").textContent="Refazer quiz";
-    current=-1;
-    points=0;
-  }else{
-    document.getElementById("next").textContent="Próxima questão";
-    showQuestion();
-  }
-  if(current===-1){
-    document.getElementById("next").onclick=()=>{
-      document.getElementById("next").textContent="Próxima questão";
-      document.getElementById("next").onclick=null;
-      current=0;
-      showQuestion();
-    };
-  }
-});
-
-showQuestion();
-</script>
 </body>
 </html>
