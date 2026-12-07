@@ -1,518 +1,341 @@
 
-:root {
-  --bg: #07111f;
-  --panel: #101e31;
-  --panel2: #14263d;
-  --blue: #3185ff;
-  --cyan: #36d5ed;
-  --text: #f4f7fc;
-  --muted: #a5b4c9;
-  --border: rgba(255,255,255,.1);
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.7;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-button, input {
-  font: inherit;
-}
-
-.header {
-  padding: 18px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-  background: rgba(9,21,37,.96);
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  backdrop-filter: blur(15px);
-}
-
-.logo {
-  font-size: 21px;
-  font-weight: bold;
-  white-space: nowrap;
-}
-
-.logo span, .avatar {
-  background: linear-gradient(135deg,var(--blue),var(--cyan));
-  color: #07111f;
-  padding: 8px 11px;
-  border-radius: 9px;
-  margin-right: 7px;
-}
-
-nav {
-  display: flex;
-  gap: 15px;
-  flex-wrap: wrap;
-}
-
-nav a {
-  color: var(--muted);
-  font-size: 12px;
-  transition: .2s;
-}
-
-nav a:hover {
-  color: var(--cyan);
-}
-
-.hero {
-  min-height: 540px;
-  padding: 90px 10%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 45px;
-  background:
-    radial-gradient(circle at 80% 50%,#15345a 0%,transparent 38%),
-    var(--bg);
-}
-
-.hero > div:first-child {
-  max-width: 650px;
-}
-
-.tag {
-  color: var(--cyan);
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-h1 {
-  font-size: clamp(38px,5vw,62px);
-  line-height: 1.12;
-  margin: 20px 0;
-}
-
-h1 strong {
-  color: var(--cyan);
-}
-
-.hero p, .heading p {
-  color: var(--muted);
-}
-
-.button {
-  display: inline-block;
-  border: 0;
-  margin-top: 25px;
-  padding: 13px 22px;
-  background: linear-gradient(135deg,var(--blue),#226bd6);
-  color: white;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px #3185ff44;
-}
-
-.hero-art {
-  text-align: center;
-}
-
-.orb {
-  width: 230px;
-  height: 230px;
-  border: 2px solid var(--cyan);
-  box-shadow: 0 0 55px #36d5ed44;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: var(--cyan);
-  font-size: 85px;
-  font-weight: 900;
-}
-
-.hero-art p {
-  font-size: 9px;
-  margin-top: 20px;
-  letter-spacing: 2px;
-}
-
-.section {
-  padding: 85px 9%;
-  scroll-margin-top: 100px;
-}
-
-.alternate {
-  background: #0b192b;
-}
-
-.heading {
-  max-width: 750px;
-  text-align: center;
-  margin: 0 auto 45px;
-}
-
-.heading h2 {
-  font-size: clamp(27px,4vw,38px);
-  margin: 12px 0;
-  line-height: 1.2;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 22px;
-}
-
-.card {
-  background: linear-gradient(145deg,var(--panel),#0d1929);
-  border: 1px solid var(--border);
-  padding: 27px;
-  border-radius: 15px;
-  box-shadow: 0 8px 25px rgba(0,0,0,.12);
-}
-
-.grid .card {
-  transition: transform .25s, border-color .25s, box-shadow .25s;
-}
-
-.grid .card:hover {
-  transform: translateY(-6px);
-  border-color: var(--cyan);
-  box-shadow: 0 12px 30px #0003;
-}
-
-.card h3 {
-  margin: 12px 0;
-  font-size: 18px;
-}
-
-.card p {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.card a {
-  display: inline-block;
-  color: var(--cyan);
-  margin-top: 15px;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.symbol {
-  font-size: 30px;
-  color: var(--cyan);
-}
+/* =====================================
+   IA NA PRÁTICA 3.0
+   ASSISTENTE + QUIZ
+===================================== */
 
-.lab {
-  max-width: 750px;
-  margin: auto;
-}
-
-.lab > p {
-  color: var(--muted);
-  margin: 10px 0;
-}
-
-.example {
-  background: var(--panel2);
-  border-left: 3px solid var(--cyan);
-  padding: 20px;
-  border-radius: 8px;
-  margin: 20px 0;
-}
-
-.example small {
-  color: var(--cyan);
-  font-weight: bold;
-}
-
-.example p {
-  color: var(--text);
-  margin-top: 8px;
-}
-
-.muted {
-  font-size: 13px !important;
-}
-
-/* ASSISTENTE */
-
-.chat {
-  max-width: 750px;
-  padding: 0;
-  margin: auto;
-  overflow: hidden;
-}
-
-.chat-header {
-  padding: 18px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border-bottom: 1px solid var(--border);
-  background: #13243a;
-}
-
-.avatar {
-  width: 43px;
-  height: 43px;
-  display: grid;
-  place-items: center;
-  font-weight: bold;
-  margin: 0;
-}
-
-.chat-header h3 {
-  font-size: 15px;
-  margin: 0;
-}
-
-.chat-header span {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.chat-header .online {
-  margin-left: auto;
-  color: #55d99a;
-}
-
-.messages {
-  min-height: 250px;
-  max-height: 390px;
-  overflow-y: auto;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.message {
-  max-width: 85%;
-  padding: 13px 16px;
-  border-radius: 12px;
-  font-size: 14px;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-}
-
-.bot {
-  background: var(--panel2);
-  align-self: flex-start;
-  border: 1px solid var(--border);
-}
-
-.user {
-  background: var(--blue);
-  align-self: flex-end;
-}
-
-.chat-form {
-  display: flex;
-  padding: 15px;
-  gap: 10px;
-  border-top: 1px solid var(--border);
-}
 
-.chat-form input {
-  flex: 1;
-  min-width: 0;
-  background: #07111f;
-  color: white;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 13px;
-  outline: none;
-}
-
-.chat-form input:focus {
-  border-color: var(--cyan);
-}
-
-.chat-form button {
-  border: 0;
-  border-radius: 8px;
-  padding: 12px 20px;
-  background: var(--blue);
-  color: white;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.chat-form button:hover {
-  background: #226bd6;
-}
-
-.note {
-  padding: 0 15px 15px;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-/* QUIZ */
-
-.quiz {
-  max-width: 650px;
-  margin: auto;
-}
-
-#questionNumber {
-  color: var(--cyan);
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.quiz h3 {
-  margin: 17px 0;
-  font-size: 19px;
-}
-
-.options {
-  display: grid;
-  gap: 12px;
-}
-
-.options button {
-  background: var(--panel2);
-  border: 1px solid var(--border);
-  color: white;
-  padding: 14px;
-  border-radius: 9px;
-  cursor: pointer;
-  text-align: left;
-  transition: .2s;
-}
-
-.options button:hover:not(:disabled) {
-  border-color: var(--cyan);
-  transform: translateX(3px);
-}
-
-.options button:disabled {
-  cursor: default;
-  opacity: .9;
-}
-
-#quizResult {
-  margin-top: 17px;
-  font-weight: bold;
-  font-size: 14px;
-}
-
-#nextQuestion {
-  margin-top: 18px;
-}
-
-/* SOBRE E RODAPÉ */
+/* =====================================
+   ASSISTENTE IA
+===================================== */
 
-.about {
-  max-width: 650px;
-  margin: auto;
-  text-align: center;
-}
-
-.about h3 {
-  color: var(--cyan);
-  font-size: 25px;
-}
+const chatForm = document.getElementById("chatForm");
+const chatInput = document.getElementById("chatInput");
+const chatMessages = document.getElementById("chatMessages");
 
-.about p {
-  margin-top: 10px;
-}
+function addMessage(text, type) {
+  const message = document.createElement("div");
 
-footer {
-  padding: 35px 15px;
-  text-align: center;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 13px;
-}
+  message.className = `message ${type}`;
+  message.textContent = text;
 
-footer strong {
-  color: white;
+  chatMessages.appendChild(message);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
-/* RESPONSIVIDADE */
+async function getAnswer(question) {
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ question })
+    });
 
-@media(max-width:1050px) {
-  .header {
-    justify-content: center;
-  }
+    if (!response.ok) {
+      throw new Error("Falha na conexão");
+    }
 
-  nav {
-    justify-content: center;
-  }
+    const data = await response.json();
 
-  .grid {
-    grid-template-columns: repeat(2,minmax(0,1fr));
+    return data.answer ||
+      "Não consegui gerar uma resposta.";
+  } catch (error) {
+    return "A conexão com o modelo de IA ainda não está configurada. O servidor precisa ser conectado para eu responder perguntas livremente.";
   }
 }
 
-@media(max-width:700px) {
-  .hero {
-    flex-direction: column;
-    text-align: center;
-    padding: 70px 7%;
-  }
+if (chatForm && chatInput && chatMessages) {
+  chatForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
 
-  .section {
-    padding: 65px 6%;
-  }
+    const question = chatInput.value.trim();
 
-  .orb {
-    width: 190px;
-    height: 190px;
-    font-size: 65px;
-  }
+    if (!question) return;
 
-  nav {
-    gap: 10px;
-  }
+    addMessage(question, "user");
 
-  nav a {
-    font-size: 11px;
-  }
+    chatInput.value = "";
+    chatInput.disabled = true;
+
+    const loadingMessage = document.createElement("div");
+    loadingMessage.className = "message bot";
+    loadingMessage.textContent = "Pensando...";
+    chatMessages.appendChild(loadingMessage);
+
+    const answer = await getAnswer(question);
+
+    loadingMessage.textContent = answer;
+
+    chatInput.disabled = false;
+    chatInput.focus();
+
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  });
 }
 
-@media(max-width:500px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
 
-  .chat-form {
-    flex-wrap: wrap;
-  }
+/* =====================================
+   QUIZ DE INTELIGÊNCIA ARTIFICIAL
+===================================== */
 
-  .chat-form input {
-    width: 100%;
+const questions = [
+  {
+    question: "1. O que significa a sigla IA?",
+    options: [
+      "Internet Avançada",
+      "Inteligência Artificial",
+      "Informação Automática",
+      "Interface Analógica"
+    ],
+    answer: 1,
+    explanation: "IA significa Inteligência Artificial."
+  },
+  {
+    question: "2. O que é um prompt?",
+    options: [
+      "Um computador",
+      "Um programa de edição",
+      "Uma instrução enviada à IA",
+      "Uma rede social"
+    ],
+    answer: 2,
+    explanation: "Prompt é uma instrução enviada para uma inteligência artificial."
+  },
+  {
+    question: "3. O que é Machine Learning?",
+    options: [
+      "Aprendizado de máquina",
+      "Montagem de computadores",
+      "Criação de jogos",
+      "Edição de imagens"
+    ],
+    answer: 0,
+    explanation: "Machine Learning permite que sistemas aprendam padrões a partir de dados."
+  },
+  {
+    question: "4. O que é Deep Learning?",
+    options: [
+      "Um navegador",
+      "Uma rede social",
+      "Um tipo de hardware",
+      "Uma técnica baseada em redes neurais"
+    ],
+    answer: 3,
+    explanation: "Deep Learning utiliza redes neurais artificiais com várias camadas."
+  },
+  {
+    question: "5. Qual é a função da Visão Computacional?",
+    options: [
+      "Criar senhas",
+      "Analisar imagens e vídeos",
+      "Aumentar a internet",
+      "Editar documentos"
+    ],
+    answer: 1,
+    explanation: "Visão Computacional permite que computadores interpretem imagens e vídeos."
+  },
+  {
+    question: "6. O que significa NLP?",
+    options: [
+      "Nova Linguagem de Programação",
+      "Núcleo de Leitura Pessoal",
+      "Processamento de Linguagem Natural",
+      "Programa Nacional de Links"
+    ],
+    answer: 2,
+    explanation: "NLP é a sigla em inglês para Processamento de Linguagem Natural."
+  },
+  {
+    question: "7. Quem desenvolveu o ChatGPT?",
+    options: [
+      "Microsoft",
+      "Google",
+      "Apple",
+      "OpenAI"
+    ],
+    answer: 3,
+    explanation: "O ChatGPT foi desenvolvido pela OpenAI."
+  },
+  {
+    question: "8. Qual é um exemplo de uso da IA na medicina?",
+    options: [
+      "Auxiliar na análise de exames",
+      "Substituir todos os médicos",
+      "Fabricar hospitais",
+      "Eliminar consultas"
+    ],
+    answer: 0,
+    explanation: "A IA pode auxiliar profissionais na análise de exames e informações médicas."
+  },
+  {
+    question: "9. Qual cuidado devemos ter ao usar IA?",
+    options: [
+      "Acreditar em tudo",
+      "Compartilhar senhas",
+      "Verificar as informações recebidas",
+      "Ignorar as fontes"
+    ],
+    answer: 2,
+    explanation: "A IA pode cometer erros. É importante verificar as informações."
+  },
+  {
+    question: "10. A inteligência artificial pode aprender padrões?",
+    options: [
+      "Não, nunca",
+      "Sim, usando dados e métodos de aprendizado",
+      "Somente quando está desligada",
+      "Apenas em videogames"
+    ],
+    answer: 1,
+    explanation: "Diversos sistemas de IA identificam padrões a partir de dados."
   }
+];
 
-  .chat-form button {
-    width: 100%;
-  }
 
-  .message {
-    max-width: 95%;
-  }
+/* =====================================
+   CONTROLE DO QUIZ
+===================================== */
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+const questionTitle = document.getElementById("question");
+const questionNumber = document.getElementById("questionNumber");
+const optionsContainer = document.getElementById("options");
+const quizResult = document.getElementById("quizResult");
+const nextButton = document.getElementById("nextQuestion");
+
+
+function showQuestion() {
+  const item = questions[currentQuestion];
+
+  answered = false;
+
+  questionNumber.textContent =
+    `Pergunta ${currentQuestion + 1} de ${questions.length}`;
+
+  questionTitle.textContent = item.question;
+
+  quizResult.textContent = "";
+  optionsContainer.innerHTML = "";
+
+  nextButton.hidden = true;
+
+  item.options.forEach(function(option, index) {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.textContent = option;
+
+    button.addEventListener("click", function() {
+      if (answered) return;
+
+      answered = true;
+
+      const correct = index === item.answer;
+
+      if (correct) {
+        score++;
+
+        quizResult.textContent =
+          "Correto! " + item.explanation;
+
+        quizResult.style.color = "#55d99a";
+      } else {
+        quizResult.textContent =
+          "Resposta incorreta. " + item.explanation;
+
+        quizResult.style.color = "#ff8585";
+      }
+
+      Array.from(optionsContainer.children).forEach(
+        function(optionButton, i) {
+          optionButton.disabled = true;
+
+          if (i === item.answer) {
+            optionButton.style.borderColor = "#55d99a";
+
+            optionButton.style.background =
+              "rgba(85, 217, 154, 0.12)";
+          } else if (i === index) {
+            optionButton.style.borderColor = "#ff8585";
+          }
+        }
+      );
+
+      nextButton.hidden = false;
+
+      nextButton.textContent =
+        currentQuestion === questions.length - 1
+          ? "Ver resultado"
+          : "Próxima pergunta";
+    });
+
+    optionsContainer.appendChild(button);
+  });
+}
+
+
+/* =====================================
+   RESULTADO DO QUIZ
+===================================== */
+
+function finishQuiz() {
+  questionNumber.textContent = "Quiz concluído!";
+
+  questionTitle.textContent =
+    `Você acertou ${score} de ${questions.length}!`;
+
+  optionsContainer.innerHTML = "";
+
+  const percentage = score * 10;
+
+  quizResult.textContent =
+    `${percentage}% de aproveitamento. ` +
+    (
+      score === 10
+        ? "Excelente! Você dominou o conteúdo!"
+        : score >= 7
+        ? "Muito bem! Você está aprendendo bastante."
+        : score >= 5
+        ? "Bom esforço! Continue estudando."
+        : "Continue praticando. Você consegue melhorar!"
+    );
+
+  nextButton.hidden = false;
+  nextButton.textContent = "Refazer quiz";
+}
+
+
+/* =====================================
+   BOTÃO PRÓXIMA PERGUNTA
+===================================== */
+
+if (
+  questionTitle &&
+  questionNumber &&
+  optionsContainer &&
+  quizResult &&
+  nextButton
+) {
+  nextButton.addEventListener("click", function() {
+    if (currentQuestion < questions.length - 1) {
+      currentQuestion++;
+      showQuestion();
+
+    } else if (currentQuestion === questions.length - 1) {
+      currentQuestion++;
+      finishQuiz();
+
+    } else {
+      currentQuestion = 0;
+      score = 0;
+      showQuestion();
+    }
+  });
+
+  showQuestion();
 }
