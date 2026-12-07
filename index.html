@@ -4,211 +4,144 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="IA na Prática: descubra, explore e aprenda sobre inteligência artificial.">
-  <title>IA na Prática | Versão 3.0</title>
+  <meta name="description" content="Aprenda sobre inteligência artificial de forma simples e interativa.">
+  <title>IA na Prática 3.0</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
 
-  <header class="header">
-    <a href="#inicio" class="logo">
-      <span class="logo-icon">IA</span>
-      <span>IA na <strong>Prática</strong></span>
-    </a>
+<header class="header">
+  <a href="#inicio" class="logo"><span>IA</span> na Prática</a>
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#ferramentas">Ferramentas</a>
+    <a href="#laboratorio">Laboratório</a>
+    <a href="#assistente">Assistente IA</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#sobre">Sobre</a>
+  </nav>
+</header>
 
-    <nav class="nav">
-      <a href="#inicio">Início</a>
-      <a href="#ferramentas">Ferramentas</a>
-      <a href="#laboratorio">Laboratório</a>
-      <a href="#assistente">Assistente IA</a>
-      <a href="#quiz">Quiz</a>
-      <a href="#sobre">Sobre</a>
-    </nav>
-  </header>
+<main>
+  <section class="hero" id="inicio">
+    <div>
+      <span class="tag">VERSÃO 3.0 • EDUCAÇÃO E TECNOLOGIA</span>
+      <h1>Explore o futuro da <strong>Inteligência Artificial.</strong></h1>
+      <p>Descubra ferramentas, aprenda conceitos e explore as possibilidades da inteligência artificial de maneira simples e acessível.</p>
+      <a class="button" href="#assistente">Conhecer a assistente</a>
+    </div>
+    <div class="hero-art">
+      <div class="orb">IA</div>
+      <p>TECNOLOGIA • CONHECIMENTO • FUTURO</p>
+    </div>
+  </section>
 
-  <main>
-    <section class="hero" id="inicio">
-      <div class="hero-content">
-        <span class="tag">VERSÃO 3.0 • EDUCAÇÃO E TECNOLOGIA</span>
-        <h1>O futuro da tecnologia começa com <span>conhecimento.</span></h1>
-        <p>
-          Explore o universo da Inteligência Artificial,
-          descubra ferramentas e aprenda de maneira simples,
-          interativa e acessível.
-        </p>
-        <div class="hero-buttons">
-          <a href="#assistente" class="btn primary">Conhecer a IA</a>
-          <a href="#ferramentas" class="btn secondary">Explorar conteúdos</a>
+  <section class="section" id="ferramentas">
+    <div class="heading">
+      <span class="tag">EXPLORE</span>
+      <h2>Ferramentas de IA</h2>
+      <p>Conheça algumas ferramentas que estão transformando o mundo.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <span class="symbol">✦</span>
+        <h3>ChatGPT</h3>
+        <p>Assistente de IA para aprender, pesquisar, criar e organizar ideias.</p>
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener">Conhecer ↗</a>
+      </article>
+      <article class="card">
+        <span class="symbol">◈</span>
+        <h3>Google Gemini</h3>
+        <p>Assistente de inteligência artificial desenvolvido pelo Google.</p>
+        <a href="https://gemini.google.com/" target="_blank" rel="noopener">Conhecer ↗</a>
+      </article>
+      <article class="card">
+        <span class="symbol">▣</span>
+        <h3>Microsoft Copilot</h3>
+        <p>Ferramenta de IA que ajuda em pesquisas, tarefas e criação.</p>
+        <a href="https://copilot.microsoft.com/" target="_blank" rel="noopener">Conhecer ↗</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section alternate" id="laboratorio">
+    <div class="heading">
+      <span class="tag">APRENDA FAZENDO</span>
+      <h2>Laboratório de Prompts</h2>
+      <p>Aprenda a criar instruções melhores para ferramentas de inteligência artificial.</p>
+    </div>
+    <div class="lab card">
+      <h3>O que é um prompt?</h3>
+      <p>É uma instrução ou pergunta enviada para uma inteligência artificial realizar uma tarefa.</p>
+      <div class="example">
+        <small>EXEMPLO</small>
+        <p>Explique o que é inteligência artificial usando exemplos do cotidiano e uma linguagem simples.</p>
+      </div>
+      <p class="muted">Dica: seja claro, explique o contexto e diga o formato da resposta desejada.</p>
+    </div>
+  </section>
+
+  <section class="section" id="assistente">
+    <div class="heading">
+      <span class="tag">ASSISTENTE EDUCATIVA</span>
+      <h2>Converse com a IA na Prática</h2>
+      <p>Faça perguntas e explore conhecimentos sobre tecnologia.</p>
+    </div>
+
+    <div class="chat card">
+      <div class="chat-header">
+        <div class="avatar">IA</div>
+        <div>
+          <h3>IA na Prática</h3>
+          <span>Assistente demonstrativa</span>
         </div>
+        <span class="online">● Online</span>
       </div>
-
-      <div class="hero-visual">
-        <div class="ai-circle">
-          <span>IA</span>
-          <small>INTELIGÊNCIA ARTIFICIAL</small>
-        </div>
+      <div class="messages" id="chatMessages" aria-live="polite">
+        <div class="message bot">Olá! Sou a IA na Prática. Pergunte sobre inteligência artificial, tecnologia, ciência ou informática!</div>
       </div>
-    </section>
+      <form id="chatForm" class="chat-form">
+        <input id="chatInput" type="text" placeholder="Digite sua pergunta..." autocomplete="off" required>
+        <button type="submit">Enviar</button>
+      </form>
+      <p class="note">Versão demonstrativa com respostas educativas programadas. A conexão com uma IA real será adicionada posteriormente.</p>
+    </div>
+  </section>
 
-    <section class="section" id="ferramentas">
-      <div class="section-heading">
-        <span class="tag">EXPLORE</span>
-        <h2>Ferramentas de Inteligência Artificial</h2>
-        <p>Conheça algumas tecnologias que estão transformando o mundo.</p>
-      </div>
+  <section class="section alternate" id="quiz">
+    <div class="heading">
+      <span class="tag">DESAFIE SEU CONHECIMENTO</span>
+      <h2>Quiz de Inteligência Artificial</h2>
+      <p>Responda e descubra o quanto você conhece sobre IA.</p>
+    </div>
+    <div class="quiz card">
+      <span id="questionNumber">Pergunta 1 de 3</span>
+      <h3 id="question">O que significa a sigla IA?</h3>
+      <div id="options" class="options"></div>
+      <p id="quizResult" aria-live="polite"></p>
+      <button id="nextQuestion" class="button" hidden>Próxima pergunta</button>
+    </div>
+  </section>
 
-      <div class="card-grid">
-        <article class="info-card">
-          <span class="card-icon">✦</span>
-          <h3>ChatGPT</h3>
-          <p>Assistente de IA que pode explicar assuntos, gerar ideias e ajudar na aprendizagem.</p>
-          <a href="https://chatgpt.com/" target="_blank" rel="noopener">Conhecer ferramenta ↗</a>
-        </article>
+  <section class="section" id="sobre">
+    <div class="heading">
+      <span class="tag">NOSSO PROJETO</span>
+      <h2>Sobre o IA na Prática</h2>
+      <p>Um projeto educacional criado para aproximar os estudantes do universo da inteligência artificial, incentivando a curiosidade, o pensamento crítico e o uso responsável da tecnologia.</p>
+    </div>
+    <div class="about card">
+      <h3>Aprender. Explorar. Descobrir.</h3>
+      <p>IA na Prática • Eletiva escolar</p>
+    </div>
+  </section>
+</main>
 
-        <article class="info-card">
-          <span class="card-icon">◈</span>
-          <h3>Gemini</h3>
-          <p>Assistente de inteligência artificial desenvolvido pelo Google.</p>
-          <a href="https://gemini.google.com/" target="_blank" rel="noopener">Conhecer ferramenta ↗</a>
-        </article>
-
-        <article class="info-card">
-          <span class="card-icon">▣</span>
-          <h3>Copilot</h3>
-          <p>Assistente de IA da Microsoft para apoiar tarefas e criação de conteúdos.</p>
-          <a href="https://copilot.microsoft.com/" target="_blank" rel="noopener">Conhecer ferramenta ↗</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="section alternate" id="laboratorio">
-      <div class="section-heading">
-        <span class="tag">MÃO NA MASSA</span>
-        <h2>Laboratório de Prompts</h2>
-        <p>Aprenda a escrever instruções claras para ferramentas de IA.</p>
-      </div>
-
-      <div class="lab-box">
-        <h3>Experimente um prompt</h3>
-        <p>Um bom prompt explica o que você deseja, fornece contexto e indica o formato da resposta.</p>
-
-        <div class="prompt-example">
-          <span>EXEMPLO DE PROMPT</span>
-          <p>"Explique o que é inteligência artificial como se eu tivesse 12 anos. Use exemplos do cotidiano."</p>
-        </div>
-
-        <p class="tip">Dica: quanto mais clara for sua instrução, maior a chance de receber uma resposta útil.</p>
-      </div>
-    </section>
-
-    <section class="section" id="assistente">
-      <div class="section-heading">
-        <span class="tag">SUA ASSISTENTE</span>
-        <h2>IA na Prática responde</h2>
-        <p>Um espaço para tirar dúvidas e aprender sobre tecnologia.</p>
-      </div>
-
-      <div class="chat-box">
-        <div class="chat-header">
-          <div class="assistant-avatar">IA</div>
-          <div>
-            <h3>Assistente IA na Prática</h3>
-            <span>Assistente educativa</span>
-          </div>
-          <span class="chat-status">● Disponível</span>
-        </div>
-
-        <div class="chat-messages" id="chatMessages" aria-live="polite">
-          <div class="message bot-message">
-            Olá! Sou a assistente IA na Prática. Pode perguntar sobre inteligência artificial, tecnologia, ciência e muito mais!
-          </div>
-        </div>
-
-        <form class="chat-form" id="chatForm">
-          <input
-            type="text"
-            id="chatInput"
-            placeholder="Digite sua pergunta..."
-            autocomplete="off"
-            required
-          >
-          <button type="submit" aria-label="Enviar mensagem">Enviar</button>
-        </form>
-
-        <p class="chat-note">
-          As respostas automáticas de demonstração serão substituídas pela integração com uma API segura.
-        </p>
-      </div>
-    </section>
-
-    <section class="section alternate" id="quiz">
-      <div class="section-heading">
-        <span class="tag">TESTE SEU CONHECIMENTO</span>
-        <h2>Quiz de Inteligência Artificial</h2>
-        <p>Descubra o que você já sabe sobre IA.</p>
-      </div>
-
-      <div class="quiz-box">
-        <h3>O que significa a sigla IA?</h3>
-        <div class="quiz-options">
-          <button class="quiz-option" data-answer="false">Internet Avançada</button>
-          <button class="quiz-option" data-answer="true">Inteligência Artificial</button>
-          <button class="quiz-option" data-answer="false">Informação Automática</button>
-        </div>
-        <p id="quizResult" aria-live="polite"></p>
-      </div>
-    </section>
-
-    <section class="section" id="enciclopedia">
-      <div class="section-heading">
-        <span class="tag">APRENDA</span>
-        <h2>Enciclopédia da IA</h2>
-        <p>Conheça conceitos importantes da inteligência artificial.</p>
-      </div>
-
-      <div class="card-grid">
-        <article class="info-card">
-          <h3>Machine Learning</h3>
-          <p>Área da IA em que sistemas aprendem padrões a partir de dados.</p>
-        </article>
-        <article class="info-card">
-          <h3>Deep Learning</h3>
-          <p>Técnica que utiliza redes neurais artificiais com várias camadas.</p>
-        </article>
-        <article class="info-card">
-          <h3>Visão Computacional</h3>
-          <p>Área que permite aos computadores analisar imagens e vídeos.</p>
-        </article>
-        <article class="info-card">
-          <h3>Processamento de Linguagem Natural</h3>
-          <p>Tecnologia que ajuda computadores a compreender e produzir linguagem humana.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section about-section" id="sobre">
-      <div class="section-heading">
-        <span class="tag">NOSSO PROJETO</span>
-        <h2>Sobre o IA na Prática</h2>
-        <p>
-          Um projeto educacional criado para aproximar os estudantes
-          do universo da Inteligência Artificial, incentivando a
-          curiosidade, o pensamento crítico e o uso responsável da tecnologia.
-        </p>
-      </div>
-      <div class="about-highlight">
-        <h3>Aprender. Explorar. Descobrir.</h3>
-        <p>IA na Prática • Eletiva escolar</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <p><strong>IA na Prática 3.0</strong></p>
-    <p>Educação, conhecimento e tecnologia.</p>
-    <p>© 2026 • Projeto educacional</p>
-  </footer>
+<footer>
+  <strong>IA na Prática 3.0</strong>
+  <p>Educação, conhecimento e tecnologia.</p>
+  <p>© 2026 • Projeto educacional</p>
+</footer>
 
 </body>
 </html>
