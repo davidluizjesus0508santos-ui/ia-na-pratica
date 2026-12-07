@@ -1,237 +1,88 @@
 
-const chat = document.getElementById("chat");
-const form = document.getElementById("chatForm");
-const question = document.getElementById("question");
+const chatForm = document.getElementById("chatForm");
+const chatInput = document.getElementById("chatInput");
+const chatMessages = document.getElementById("chatMessages");
 
 function addMessage(text, type) {
-  const div = document.createElement("div");
-  div.className = "message " + type;
-  div.textContent = text;
-  chat.appendChild(div);
-  chat.scrollTop = chat.scrollHeight;
+  const message = document.createElement("div");
+  message.classList.add("message", type);
+  message.textContent = text;
+  chatMessages.appendChild(message);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
-function answer(q) {
-  const text = q.toLowerCase();
+function getAnswer(question) {
+  const q = question.toLowerCase();
 
-  if (text.includes("microlins")) {
-    return "Microlins é uma rede de escolas de formação profissional que oferece cursos em áreas como tecnologia e informática.";
+  if (q.includes("microlins")) {
+    return "A Microlins é uma rede brasileira de escolas de cursos profissionalizantes. Ela oferece cursos em áreas como informática, administração e desenvolvimento profissional.";
   }
 
-  if (text.includes("inteligência artificial") || text.includes("o que é ia")) {
-    return "Inteligência Artificial é uma tecnologia que permite que computadores realizem tarefas como interpretar informações, reconhecer padrões e responder perguntas.";
+  if (q.includes("machine learning")) {
+    return "Machine Learning, ou aprendizado de máquina, é uma área da inteligência artificial em que computadores aprendem padrões a partir de dados.";
   }
 
-  if (text.includes("algoritmo")) {
-    return "Um algoritmo é uma sequência organizada de instruções utilizada para resolver um problema ou realizar uma tarefa.";
+  if (q.includes("deep learning")) {
+    return "Deep Learning é uma técnica de inteligência artificial que utiliza redes neurais artificiais com várias camadas para aprender padrões complexos.";
   }
 
-  if (text.includes("robótica")) {
-    return "Robótica é a área que estuda a criação e utilização de robôs, combinando mecânica, eletrônica e programação.";
+  if (q.includes("inteligência artificial") || q.includes("inteligencia artificial") || q === "ia") {
+    return "Inteligência Artificial é uma área da tecnologia que desenvolve sistemas capazes de realizar tarefas que normalmente exigem habilidades humanas, como reconhecer imagens, compreender textos e identificar padrões.";
   }
 
-  if (text.includes("prompt")) {
-    return "Um prompt é uma instrução enviada a uma ferramenta de IA. Quanto mais clara e específica for a instrução, melhor tende a ser a resposta.";
+  if (q.includes("chatgpt")) {
+    return "O ChatGPT é um assistente de inteligência artificial desenvolvido pela OpenAI. Ele pode explicar assuntos, responder perguntas e ajudar na criação de conteúdos.";
   }
 
-  if (text.includes("segurança")) {
-    return "Segurança digital envolve proteger seus dados, utilizar senhas fortes, evitar links suspeitos e preservar sua privacidade.";
+  if (q.includes("prompt")) {
+    return "Prompt é uma instrução ou pergunta enviada a uma inteligência artificial. Quanto mais clara e específica for a instrução, melhor poderá ser a resposta.";
   }
 
-  if (text.includes("oi") || text.includes("olá")) {
-    return "Olá! Sou a assistente educativa do IA na Prática 3.0. Estou aqui para ajudar você a aprender!";
+  if (q.includes("olá") || q.includes("ola") || q.includes("oi")) {
+    return "Olá! Seja bem-vindo ao IA na Prática! Qual assunto sobre tecnologia você quer conhecer?";
   }
 
-  if (text.includes("obrigado") || text.includes("obrigada")) {
-    return "Por nada! Continue explorando e aprendendo.";
+  if (q.includes("obrigado") || q.includes("obrigada")) {
+    return "Por nada! Continue explorando e aprendendo. Conhecimento é uma ferramenta poderosa!";
   }
 
-  if (text.includes("fotografia")) {
-    return "Fotografia é a arte de registrar imagens por meio da luz. Ela pode ser utilizada para contar histórias, documentar acontecimentos e expressar ideias.";
-  }
-
-  return "Ainda não tenho uma resposta cadastrada para esse assunto. Posso ajudar com inteligência artificial, algoritmos, prompts, robótica, fotografia e segurança digital.";
+  return "Essa é uma ótima pergunta! Minha versão atual é uma demonstração educativa e ainda não está conectada a uma API de inteligência artificial. Experimente perguntar sobre IA, Microlins, Machine Learning, Deep Learning ou prompts.";
 }
 
-form.addEventListener("submit", (event) => {
+chatForm.addEventListener("submit", function(event) {
   event.preventDefault();
 
-  const q = question.value.trim();
-  if (!q) return;
+  const question = chatInput.value.trim();
 
-  addMessage(q, "user");
-  question.value = "";
+  if (!question) return;
 
-  const reply = answer(q);
+  addMessage(question, "user-message");
+  chatInput.value = "";
 
-  setTimeout(() => {
-    addMessage(reply, "bot");
-  }, 350);
+  const answer = getAnswer(question);
+
+  setTimeout(function() {
+    addMessage(answer, "bot-message");
+  }, 400);
 });
 
-document.getElementById("clearChat").addEventListener("click", () => {
-  chat.innerHTML = "";
-  addMessage("Conversa reiniciada! Como posso ajudar?", "bot");
-});
+const quizOptions = document.querySelectorAll(".quiz-option");
+const quizResult = document.getElementById("quizResult");
 
-// LABORATÓRIO DE PROMPTS
+quizOptions.forEach(function(option) {
+  option.addEventListener("click", function() {
+    const correct = option.dataset.answer === "true";
 
-document.getElementById("generate").addEventListener("click", () => {
-  const topic = document.getElementById("topic").value.trim();
-  const details = document.getElementById("details").value.trim();
-  const result = document.getElementById("promptResult");
-
-  if (!topic || !details) {
-    result.textContent = "Preencha os dois campos para criar seu prompt.";
-    return;
-  }
-
-  result.textContent =
-    "Explique o assunto: " + topic +
-    ". " + details +
-    ". Organize a resposta em tópicos, apresente exemplos práticos e finalize com um resumo.";
-});
-
-document.getElementById("copyPrompt").addEventListener("click", async () => {
-  const result = document.getElementById("promptResult").textContent;
-
-  try {
-    await navigator.clipboard.writeText(result);
-    alert("Prompt copiado!");
-  } catch {
-    alert("Não foi possível copiar automaticamente. Selecione o texto e copie.");
-  }
-});
-
-// QUIZ
-
-const questions = [
-  {
-    q: "O que é Inteligência Artificial?",
-    options: [
-      "Uma tecnologia que simula capacidades inteligentes",
-      "Um tipo de teclado",
-      "Um aplicativo de música"
-    ],
-    correct: 0
-  },
-  {
-    q: "O que é um algoritmo?",
-    options: [
-      "Uma rede social",
-      "Uma sequência de instruções",
-      "Um computador"
-    ],
-    correct: 1
-  },
-  {
-    q: "O que é um prompt?",
-    options: [
-      "Uma senha",
-      "Uma instrução enviada à IA",
-      "Um programa de edição"
-    ],
-    correct: 1
-  },
-  {
-    q: "Qual atitude ajuda na segurança digital?",
-    options: [
-      "Compartilhar senhas",
-      "Abrir qualquer link",
-      "Usar senhas fortes"
-    ],
-    correct: 2
-  },
-  {
-    q: "O que estuda a robótica?",
-    options: [
-      "Criação e utilização de robôs",
-      "Apenas fotografia",
-      "História antiga"
-    ],
-    correct: 0
-  }
-];
-
-let current = 0;
-let points = 0;
-let answered = false;
-
-const quizQuestion = document.getElementById("quizQuestion");
-const options = document.getElementById("options");
-const feedback = document.getElementById("feedback");
-const score = document.getElementById("score");
-const progress = document.getElementById("progress");
-const next = document.getElementById("next");
-
-function showQuestion() {
-  answered = false;
-
-  const item = questions[current];
-
-  quizQuestion.textContent = item.q;
-  progress.textContent = `Questão ${current + 1} de ${questions.length}`;
-  options.innerHTML = "";
-  feedback.textContent = "";
-  score.textContent = `Pontuação: ${points}`;
-  next.hidden = true;
-
-  item.options.forEach((option, index) => {
-    const button = document.createElement("button");
-
-    button.className = "option";
-    button.textContent = option;
-
-    button.addEventListener("click", () => {
-      if (answered) return;
-
-      answered = true;
-
-      if (index === item.correct) {
-        points++;
-        feedback.textContent = "Resposta correta! Muito bem!";
-      } else {
-        feedback.textContent =
-          "Resposta incorreta. A resposta correta é: " +
-          item.options[item.correct];
-      }
-
-      score.textContent = `Pontuação: ${points}`;
-      options.querySelectorAll("button").forEach(btn => {
-        btn.disabled = true;
-      });
-
-      next.hidden = false;
-      next.textContent =
-        current === questions.length - 1
-          ? "Ver resultado"
-          : "Próxima questão";
+    quizOptions.forEach(function(button) {
+      button.disabled = true;
     });
 
-    options.appendChild(button);
+    if (correct) {
+      quizResult.textContent = "Resposta correta! Você acertou!";
+      quizResult.style.color = "#55d99a";
+    } else {
+      quizResult.textContent = "Não foi dessa vez! A resposta correta é Inteligência Artificial.";
+      quizResult.style.color = "#ff8585";
+    }
   });
-}
-
-next.addEventListener("click", () => {
-  if (current < questions.length - 1) {
-    current++;
-    showQuestion();
-  } else {
-    quizQuestion.textContent = "Quiz concluído!";
-    progress.textContent = "Resultado final";
-    options.innerHTML = "";
-    feedback.textContent =
-      `Você acertou ${points} de ${questions.length} questões!`;
-    score.textContent = "Parabéns por participar!";
-    next.textContent = "Refazer quiz";
-
-    next.onclick = () => {
-      current = 0;
-      points = 0;
-      next.onclick = null;
-      showQuestion();
-    };
-  }
 });
-
-showQuestion();
