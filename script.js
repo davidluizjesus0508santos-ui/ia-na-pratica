@@ -15,80 +15,120 @@ function getAnswer(question) {
   const q = question.toLowerCase();
 
   if (q.includes("microlins")) {
-    return "A Microlins é uma rede brasileira de escolas de cursos profissionalizantes. Ela oferece cursos em áreas como informática, administração e desenvolvimento profissional.";
+    return "A Microlins é uma rede de escolas profissionalizantes que oferece cursos de informática, administração e outras áreas.";
   }
 
   if (q.includes("machine learning")) {
-    return "Machine Learning é uma área da inteligência artificial em que sistemas aprendem padrões a partir de dados.";
+    return "Machine Learning é uma área da IA em que computadores aprendem padrões a partir de dados.";
   }
 
   if (q.includes("deep learning")) {
-    return "Deep Learning é uma técnica de inteligência artificial que utiliza redes neurais artificiais com várias camadas.";
+    return "Deep Learning utiliza redes neurais artificiais com várias camadas para aprender padrões complexos.";
   }
 
   if (q.includes("visão computacional") || q.includes("visao computacional")) {
-    return "Visão Computacional é uma área da IA que permite aos computadores analisar e interpretar imagens e vídeos.";
+    return "Visão Computacional permite que computadores analisem imagens e vídeos.";
   }
 
   if (q.includes("nlp") || q.includes("linguagem natural")) {
-    return "Processamento de Linguagem Natural é uma área da IA que permite aos computadores trabalhar com a linguagem humana.";
-  }
-
-  if (q.includes("inteligência artificial") || q.includes("inteligencia artificial") || q === "ia") {
-    return "Inteligência Artificial é uma área da tecnologia que desenvolve sistemas capazes de realizar tarefas como compreender textos, reconhecer imagens e identificar padrões.";
+    return "NLP é o processamento de linguagem natural, uma área que permite aos computadores trabalhar com textos e linguagem humana.";
   }
 
   if (q.includes("chatgpt")) {
-    return "ChatGPT é um assistente de inteligência artificial desenvolvido pela OpenAI. Ele pode explicar assuntos, responder perguntas e ajudar na criação de conteúdos.";
+    return "ChatGPT é um assistente de inteligência artificial desenvolvido pela OpenAI.";
   }
 
   if (q.includes("prompt")) {
-    return "Prompt é uma instrução ou pergunta enviada para uma inteligência artificial. Uma boa instrução costuma ser clara, específica e apresentar contexto.";
+    return "Prompt é uma instrução enviada a uma IA. Quanto mais claro e específico, melhor pode ser o resultado.";
+  }
+
+  if (q.includes("inteligência artificial") || q.includes("inteligencia artificial") || q === "ia") {
+    return "Inteligência Artificial é uma área da tecnologia que desenvolve sistemas capazes de realizar tarefas que normalmente exigem inteligência humana.";
   }
 
   if (q.includes("olá") || q.includes("ola") || q.includes("oi")) {
-    return "Olá! Bem-vindo ao IA na Prática! Estou aqui para ajudar você a aprender sobre tecnologia.";
+    return "Olá! Sou a assistente da IA na Prática. Vamos aprender sobre inteligência artificial!";
   }
 
-  if (q.includes("obrigado") || q.includes("obrigada")) {
-    return "Por nada! Continue explorando e aprendendo sobre tecnologia.";
-  }
-
-  return "Ainda não tenho uma resposta programada para essa pergunta. Minha versão atual é uma demonstração educativa, sem conexão com uma API de IA real. Experimente perguntar sobre Microlins, inteligência artificial, prompts ou Machine Learning.";
+  return "Ainda não tenho uma resposta programada para isso. Posso explicar conceitos como IA, Machine Learning, Deep Learning, NLP e prompts.";
 }
 
 chatForm.addEventListener("submit", function(event) {
   event.preventDefault();
 
   const question = chatInput.value.trim();
-
   if (!question) return;
 
   addMessage(question, "user");
   chatInput.value = "";
 
-  const answer = getAnswer(question);
-
   setTimeout(function() {
-    addMessage(answer, "bot");
-  }, 350);
+    addMessage(getAnswer(question), "bot");
+  }, 300);
 });
+
+// QUIZ COM 10 PERGUNTAS
 
 const questions = [
   {
-    question: "O que significa a sigla IA?",
-    options: ["Internet Avançada", "Inteligência Artificial", "Informação Automática"],
-    answer: 1
+    question: "1. O que significa a sigla IA?",
+    options: ["Internet Avançada", "Inteligência Artificial", "Informação Automática", "Interface Analógica"],
+    answer: 1,
+    explanation: "IA significa Inteligência Artificial."
   },
   {
-    question: "Qual destas é uma ferramenta de IA?",
-    options: ["ChatGPT", "Calculadora simples", "Bloco de notas"],
-    answer: 0
+    question: "2. O que é um prompt?",
+    options: ["Um computador", "Um programa de edição", "Uma instrução enviada à IA", "Uma rede social"],
+    answer: 2,
+    explanation: "Prompt é a instrução ou pergunta enviada para uma inteligência artificial."
   },
   {
-    question: "O que é um prompt?",
-    options: ["Um computador", "Uma instrução enviada à IA", "Um tipo de internet"],
-    answer: 1
+    question: "3. O que é Machine Learning?",
+    options: ["Aprendizado de máquina", "Montagem de computadores", "Criação de jogos", "Edição de imagens"],
+    answer: 0,
+    explanation: "Machine Learning permite que sistemas aprendam padrões a partir de dados."
+  },
+  {
+    question: "4. O que é Deep Learning?",
+    options: ["Um navegador", "Uma rede social", "Um tipo de hardware", "Uma técnica baseada em redes neurais"],
+    answer: 3,
+    explanation: "Deep Learning utiliza redes neurais artificiais com várias camadas."
+  },
+  {
+    question: "5. Qual é a função da Visão Computacional?",
+    options: ["Criar senhas", "Analisar imagens e vídeos", "Aumentar a internet", "Editar documentos"],
+    answer: 1,
+    explanation: "Visão Computacional permite que computadores interpretem imagens e vídeos."
+  },
+  {
+    question: "6. O que significa NLP?",
+    options: ["Nova Linguagem de Programação", "Núcleo de Leitura Pessoal", "Processamento de Linguagem Natural", "Programa Nacional de Links"],
+    answer: 2,
+    explanation: "NLP é a sigla em inglês para Processamento de Linguagem Natural."
+  },
+  {
+    question: "7. Quem desenvolveu o ChatGPT?",
+    options: ["Microsoft", "Google", "Apple", "OpenAI"],
+    answer: 3,
+    explanation: "O ChatGPT foi desenvolvido pela OpenAI."
+  },
+  {
+    question: "8. Qual é um exemplo de uso da IA na medicina?",
+    options: ["Auxiliar na análise de exames", "Substituir todos os médicos", "Fabricar hospitais", "Eliminar consultas"],
+    answer: 0,
+    explanation: "A IA pode auxiliar profissionais na análise de exames e informações médicas."
+  },
+  {
+    question: "9. Qual cuidado devemos ter ao usar IA?",
+    options: ["Acreditar em tudo", "Compartilhar senhas", "Verificar as informações recebidas", "Ignorar as fontes"],
+    answer: 2,
+    explanation: "A IA pode cometer erros. Por isso, é importante verificar as informações."
+  },
+  {
+    question: "10. A inteligência artificial pode aprender padrões?",
+    options: ["Não, nunca", "Sim, usando dados e métodos de aprendizado", "Somente quando está desligada", "Apenas em videogames"],
+    answer: 1,
+    explanation: "Diversos sistemas de IA identificam padrões a partir de dados."
   }
 ];
 
@@ -121,15 +161,14 @@ function showQuestion() {
       if (answered) return;
 
       answered = true;
-
       const correct = index === item.answer;
 
       if (correct) {
         score++;
-        quizResult.textContent = "Correto! Você acertou.";
+        quizResult.textContent = "Correto! " + item.explanation;
         quizResult.style.color = "#55d99a";
       } else {
-        quizResult.textContent = `Não foi dessa vez! Resposta correta: ${item.options[item.answer]}.`;
+        quizResult.textContent = "Resposta incorreta. " + item.explanation;
         quizResult.style.color = "#ff8585";
       }
 
@@ -138,6 +177,9 @@ function showQuestion() {
 
         if (i === item.answer) {
           optionButton.style.borderColor = "#55d99a";
+          optionButton.style.background = "rgba(85, 217, 154, 0.12)";
+        } else if (i === index) {
+          optionButton.style.borderColor = "#ff8585";
         }
       });
 
@@ -151,24 +193,38 @@ function showQuestion() {
   });
 }
 
+function finishQuiz() {
+  questionNumber.textContent = "Quiz concluído!";
+  questionTitle.textContent = `Você acertou ${score} de ${questions.length}!`;
+
+  optionsContainer.innerHTML = "";
+
+  const percentage = score * 10;
+
+  quizResult.textContent =
+    `${percentage}% de aproveitamento. ` +
+    (score === 10
+      ? "Excelente! Você dominou o conteúdo!"
+      : score >= 7
+      ? "Muito bem! Você está aprendendo bastante."
+      : score >= 5
+      ? "Bom esforço! Continue estudando."
+      : "Continue praticando. Você consegue melhorar!");
+
+  nextButton.textContent = "Refazer quiz";
+}
+
 nextButton.addEventListener("click", function() {
   if (currentQuestion < questions.length - 1) {
     currentQuestion++;
     showQuestion();
+  } else if (currentQuestion === questions.length - 1) {
+    currentQuestion++;
+    finishQuiz();
   } else {
-    questionNumber.textContent = "Quiz concluído!";
-    questionTitle.textContent = `Você acertou ${score} de ${questions.length} perguntas!`;
-    optionsContainer.innerHTML = "";
-    quizResult.textContent = score === questions.length
-      ? "Excelente! Você acertou todas!"
-      : "Continue estudando. Conhecimento se constrói!";
-    nextButton.textContent = "Refazer quiz";
-    nextButton.onclick = function() {
-      currentQuestion = 0;
-      score = 0;
-      nextButton.onclick = null;
-      showQuestion();
-    };
+    currentQuestion = 0;
+    score = 0;
+    showQuestion();
   }
 });
 
