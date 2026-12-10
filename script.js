@@ -1,9 +1,9 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-  // ================================
-  // ASSISTENTE IA
-  // ================================
+  // =================================
+  // ASSISTENTE IA NA PRÁTICA
+  // =================================
 
   const chatForm = document.getElementById("chatForm");
   const chatInput = document.getElementById("chatInput");
@@ -18,30 +18,81 @@ document.addEventListener("DOMContentLoaded", function () {
     chatMessages.scrollTop = chatMessages.scrollHeight;
   }
 
-  async function getAnswer(question) {
-    try {
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ question })
-      });
+  function getAnswer(question) {
+    const q = question
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
 
-      if (!response.ok) {
-        throw new Error("Servidor indisponível");
-      }
-
-      const data = await response.json();
-      return data.answer || "Não consegui gerar uma resposta.";
-
-    } catch (error) {
-      return "A conexão com o modelo de IA ainda não está configurada. O servidor precisa ser conectado.";
+    if (q.includes("machine learning")) {
+      return "Machine Learning, ou aprendizado de máquina, é uma área da IA que permite aos computadores identificar padrões e aprender a partir de dados e exemplos.";
     }
+
+    if (q.includes("deep learning")) {
+      return "Deep Learning é uma técnica de aprendizado de máquina que utiliza redes neurais artificiais com várias camadas para identificar padrões complexos.";
+    }
+
+    if (q.includes("prompt")) {
+      return "Prompt é uma instrução ou pergunta enviada a uma ferramenta de IA. Um bom prompt deve ser claro, específico e explicar o resultado desejado.";
+    }
+
+    if (q.includes("chatgpt")) {
+      return "ChatGPT é um assistente de inteligência artificial desenvolvido pela OpenAI. Ele pode ajudar com explicações, textos, estudos e organização de ideias.";
+    }
+
+    if (q.includes("gemini")) {
+      return "Gemini é uma família de modelos e ferramentas de inteligência artificial desenvolvida pelo Google.";
+    }
+
+    if (q.includes("copilot")) {
+      return "Microsoft Copilot é um assistente de inteligência artificial da Microsoft que ajuda em pesquisas, tarefas e criação de conteúdos.";
+    }
+
+    if (q.includes("visao computacional") || q.includes("imagem")) {
+      return "Visão Computacional é uma área da IA que permite aos computadores analisar imagens e vídeos, reconhecer objetos e identificar padrões visuais.";
+    }
+
+    if (q.includes("npl") || q.includes("linguagem natural")) {
+      return "Processamento de Linguagem Natural, também conhecido como NLP, permite que computadores trabalhem com textos e linguagem humana.";
+    }
+
+    if (q.includes("ia generativa") || q.includes("generativa")) {
+      return "IA Generativa é uma tecnologia capaz de produzir conteúdos como textos, imagens, áudios e outros materiais a partir de instruções.";
+    }
+
+    if (q.includes("medicina") || q.includes("saude")) {
+      return "A inteligência artificial pode auxiliar profissionais da saúde na análise de exames, organização de informações e pesquisas científicas.";
+    }
+
+    if (q.includes("perigo") || q.includes("risco") || q.includes("seguranca")) {
+      return "A IA exige responsabilidade. Não compartilhe informações pessoais, confira as respostas e não acredite automaticamente em tudo que ela apresenta.";
+    }
+
+    if (q.includes("funciona") || q.includes("como surgiu")) {
+      return "A inteligência artificial funciona por meio de sistemas computacionais que utilizam dados, algoritmos e diferentes técnicas para realizar tarefas e identificar padrões.";
+    }
+
+    if (q.includes("o que e ia") || q.includes("inteligencia artificial")) {
+      return "Inteligência Artificial é uma área da tecnologia que desenvolve sistemas capazes de realizar tarefas como interpretar textos, reconhecer imagens e identificar padrões.";
+    }
+
+    if (q.includes("ola") || q.includes("oi") || q.includes("bom dia") || q.includes("boa tarde") || q.includes("boa noite")) {
+      return "Olá! Seja bem-vindo ao IA na Prática! Sou uma assistente educativa demonstrativa. Pode perguntar sobre inteligência artificial e tecnologia!";
+    }
+
+    if (q.includes("obrigado") || q.includes("obrigada")) {
+      return "Por nada! Continue explorando o universo da inteligência artificial!";
+    }
+
+    if (q.includes("quem e voce") || q.includes("seu nome")) {
+      return "Sou a assistente educativa do projeto IA na Prática 3.0. Estou aqui para apresentar conceitos e curiosidades sobre inteligência artificial!";
+    }
+
+    return "Não encontrei uma resposta específica para essa pergunta na minha base educativa. Experimente perguntar sobre Machine Learning, Deep Learning, ChatGPT, prompts ou inteligência artificial.";
   }
 
   if (chatForm && chatInput && chatMessages) {
-    chatForm.addEventListener("submit", async function(event) {
+    chatForm.addEventListener("submit", function(event) {
       event.preventDefault();
 
       const question = chatInput.value.trim();
@@ -50,31 +101,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
       addMessage(question, "user");
 
+      const answer = getAnswer(question);
+
+      setTimeout(function() {
+        addMessage(answer, "bot");
+      }, 350);
+
       chatInput.value = "";
-      chatInput.disabled = true;
-
-      const loading = document.createElement("div");
-      loading.className = "message bot";
-      loading.textContent = "Pensando...";
-
-      chatMessages.appendChild(loading);
-      chatMessages.scrollTop = chatMessages.scrollHeight;
-
-      const answer = await getAnswer(question);
-
-      loading.textContent = answer;
-
-      chatInput.disabled = false;
       chatInput.focus();
-
-      chatMessages.scrollTop = chatMessages.scrollHeight;
     });
   }
 
 
-  // ================================
+  // =================================
   // PERGUNTAS DO QUIZ
-  // ================================
+  // =================================
 
   const questions = [
     {
@@ -140,9 +181,9 @@ document.addEventListener("DOMContentLoaded", function () {
   ];
 
 
-  // ================================
+  // =================================
   // CONTROLE DO QUIZ
-  // ================================
+  // =================================
 
   let currentQuestion = 0;
   let score = 0;
@@ -191,14 +232,14 @@ document.addEventListener("DOMContentLoaded", function () {
           quizResult.style.color = "#ff8585";
         }
 
-        Array.from(optionsContainer.children).forEach(function(optionButton, i) {
-          optionButton.disabled = true;
+        Array.from(optionsContainer.children).forEach(function(btn, i) {
+          btn.disabled = true;
 
           if (i === item.answer) {
-            optionButton.style.borderColor = "#55d99a";
-            optionButton.style.background = "rgba(85, 217, 154, 0.12)";
+            btn.style.borderColor = "#55d99a";
+            btn.style.background = "rgba(85, 217, 154, 0.12)";
           } else if (i === index) {
-            optionButton.style.borderColor = "#ff8585";
+            btn.style.borderColor = "#ff8585";
           }
         });
 
@@ -215,20 +256,22 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 
-  // ================================
-  // RESULTADO
-  // ================================
+  // =================================
+  // RESULTADO FINAL
+  // =================================
 
   function finishQuiz() {
     finished = true;
 
-    questionNumber.textContent = "Quiz concluído!";
+    questionNumber.textContent = "QUIZ CONCLUÍDO!";
     questionTitle.textContent =
       "Você acertou " + score + " de " + questions.length + "!";
 
     optionsContainer.innerHTML = "";
 
     const percentage = score * 10;
+
+    quizResult.style.color = "#36d5ed";
 
     quizResult.textContent =
       percentage + "% de aproveitamento. " +
@@ -247,9 +290,9 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 
-  // ================================
-  // BOTÃO DO QUIZ
-  // ================================
+  // =================================
+  // NAVEGAÇÃO DO QUIZ
+  // =================================
 
   if (
     questionTitle &&
