@@ -1,84 +1,56 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  // =====================================
   // MENU MOBILE
-  // =====================================
-
   const menuBtn = document.getElementById("menuBtn");
   const nav = document.getElementById("nav");
 
-  menuBtn.addEventListener("click", () => {
-    const opened = nav.classList.toggle("active");
-    menuBtn.setAttribute("aria-expanded", opened);
-  });
-
-  nav.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      nav.classList.remove("active");
-      menuBtn.setAttribute("aria-expanded", "false");
+  if (menuBtn && nav) {
+    menuBtn.addEventListener("click", () => {
+      nav.classList.toggle("active");
     });
-  });
 
-
-  // =====================================
-  // COPIAR PROMPTS
-  // =====================================
-
-  const toast = document.getElementById("toast");
-  let toastTimer;
-
-  function showToast(message) {
-    toast.textContent = message;
-    toast.classList.add("show");
-
-    clearTimeout(toastTimer);
-
-    toastTimer = setTimeout(() => {
-      toast.classList.remove("show");
-    }, 2200);
+    nav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("active");
+      });
+    });
   }
 
-  async function copyText(text) {
-    try {
-      await navigator.clipboard.writeText(text);
-      showToast("Prompt copiado com sucesso!");
-    } catch (error) {
-      const temporaryInput = document.createElement("textarea");
+  // COPIAR PROMPTS
+  const copyButtons = document.querySelectorAll(".copy-btn");
+  const toast = document.getElementById("toast");
 
-      temporaryInput.value = text;
-      temporaryInput.style.position = "fixed";
-      temporaryInput.style.opacity = "0";
+  copyButtons.forEach(button => {
+    button.addEventListener("click", async () => {
+      const prompt = button.dataset.prompt;
 
-      document.body.appendChild(temporaryInput);
-      temporaryInput.select();
+      if (!prompt) return;
 
       try {
-        document.execCommand("copy");
-        showToast("Prompt copiado com sucesso!");
-      } catch (copyError) {
-        showToast("Não foi possível copiar. Selecione o texto manualmente.");
-      }
+        await navigator.clipboard.writeText(prompt);
 
-      temporaryInput.remove();
-    }
-  }
+        if (toast) {
+          toast.textContent = "Prompt copiado!";
+          toast.classList.add("show");
 
-  document.querySelectorAll(".copy-btn").forEach(button => {
-    button.addEventListener("click", () => {
-      const prompt = button.dataset.copy;
+          setTimeout(() => {
+            toast.classList.remove("show");
+          }, 2000);
+        }
 
-      if (prompt) {
-        copyText(prompt);
+        button.textContent = "Copiado!";
+        setTimeout(() => {
+          button.textContent = "Copiar prompt";
+        }, 1500);
+
+      } catch {
+        alert("Não foi possível copiar. Tente novamente.");
       }
     });
   });
 
-
-  // =====================================
-  // QUIZ DE INTELIGÊNCIA ARTIFICIAL
-  // =====================================
-
+  // QUIZ
   const questions = [
     {
       question: "O que significa a sigla IA?",
@@ -86,109 +58,109 @@ document.addEventListener("DOMContentLoaded", () => {
         "Internet Avançada",
         "Inteligência Artificial",
         "Informação Automática",
-        "Interface Aplicada"
+        "Interface Adaptável"
       ],
       correct: 1,
       explanation: "IA significa Inteligência Artificial."
     },
     {
-      question: "Qual é o principal objetivo do Machine Learning?",
-      answers: [
-        "Criar computadores físicos",
-        "Aumentar a velocidade da internet",
-        "Identificar padrões a partir de dados",
-        "Substituir todos os programas"
-      ],
-      correct: 2,
-      explanation: "Machine Learning permite que sistemas aprendam padrões a partir de dados."
-    },
-    {
-      question: "Qual área da IA trabalha com imagens e vídeos?",
-      answers: [
-        "Visão Computacional",
-        "Processamento de Texto",
-        "Robótica Industrial",
-        "Tradução Automática"
-      ],
-      correct: 0,
-      explanation: "A Visão Computacional analisa imagens e vídeos."
-    },
-    {
-      question: "O que é um prompt?",
+      question: "O que é Machine Learning?",
       answers: [
         "Um tipo de computador",
-        "Uma linguagem de programação",
-        "Um equipamento eletrônico",
-        "Uma instrução enviada a uma ferramenta de IA"
-      ],
-      correct: 3,
-      explanation: "Prompt é uma instrução ou comando fornecido a um sistema."
-    },
-    {
-      question: "Qual destas é uma aplicação de IA na medicina?",
-      answers: [
-        "Construir hospitais sem pessoas",
-        "Auxiliar na análise de exames",
-        "Eliminar todos os médicos",
-        "Produzir medicamentos automaticamente em qualquer situação"
-      ],
-      correct: 1,
-      explanation: "A IA pode auxiliar profissionais na análise de exames e informações médicas."
-    },
-    {
-      question: "O que caracteriza a IA generativa?",
-      answers: [
-        "Apenas calcula números",
-        "Funciona somente em robôs",
-        "Pode produzir novos conteúdos",
-        "Não utiliza dados"
+        "Um jogo eletrônico",
+        "Aprendizado de máquina",
+        "Um programa de desenho"
       ],
       correct: 2,
-      explanation: "A IA generativa pode criar textos, imagens, áudios e outros conteúdos."
+      explanation: "Machine Learning permite que sistemas aprendam padrões usando dados."
     },
     {
-      question: "Qual é um cuidado importante ao utilizar ferramentas de IA?",
+      question: "Qual é uma aplicação da IA?",
       answers: [
-        "Compartilhar senhas para melhorar respostas",
-        "Acreditar em tudo que a ferramenta diz",
-        "Evitar conferir as informações",
-        "Proteger dados pessoais e verificar resultados"
-      ],
-      correct: 3,
-      explanation: "É importante proteger a privacidade e conferir informações importantes."
-    },
-    {
-      question: "Qual área trabalha com a interpretação da linguagem humana?",
-      answers: [
-        "Processamento de Linguagem Natural",
-        "Visão Computacional",
-        "Mecânica Industrial",
-        "Geometria Digital"
+        "Recomendar vídeos",
+        "Fabricar papel manualmente",
+        "Pintar paredes sozinho sem tecnologia",
+        "Trocar uma tomada"
       ],
       correct: 0,
-      explanation: "O Processamento de Linguagem Natural trabalha com textos e linguagem humana."
+      explanation: "Plataformas usam IA para recomendar conteúdos."
     },
     {
-      question: "Como a IA pode ajudar na agricultura?",
+      question: "O que é um algoritmo?",
       answers: [
-        "Fazendo chover sob comando",
-        "Analisando plantações e dados agrícolas",
-        "Eliminando a necessidade de água",
-        "Transformando plantas em máquinas"
+        "Uma peça de computador",
+        "Uma sequência de instruções",
+        "Um tipo de bateria",
+        "Uma rede social"
       ],
       correct: 1,
-      explanation: "A IA pode ajudar a monitorar plantações e analisar dados agrícolas."
+      explanation: "Algoritmos são conjuntos de instruções para resolver problemas."
     },
     {
-      question: "A inteligência artificial pode cometer erros?",
+      question: "O que é reconhecimento facial?",
       answers: [
-        "Não, nunca",
-        "Somente quando está desligada",
-        "Sim, por isso seus resultados precisam ser avaliados",
-        "Não, porque sempre sabe tudo"
+        "Editar fotografias",
+        "Reconhecer pessoas pela voz",
+        "Identificar rostos em imagens",
+        "Criar senhas"
       ],
       correct: 2,
-      explanation: "Sistemas de IA podem apresentar erros e informações incorretas."
+      explanation: "É uma tecnologia que analisa características de rostos."
+    },
+    {
+      question: "O que é IA generativa?",
+      answers: [
+        "Uma IA que cria conteúdos",
+        "Um antivírus",
+        "Um tipo de teclado",
+        "Um sistema de impressão"
+      ],
+      correct: 0,
+      explanation: "IA generativa pode criar textos, imagens, sons e outros conteúdos."
+    },
+    {
+      question: "Qual é uma atitude responsável ao usar IA?",
+      answers: [
+        "Acreditar em tudo que ela diz",
+        "Compartilhar qualquer informação",
+        "Verificar as informações",
+        "Nunca questionar os resultados"
+      ],
+      correct: 2,
+      explanation: "A IA pode cometer erros. Sempre confira informações importantes."
+    },
+    {
+      question: "O que é processamento de linguagem natural?",
+      answers: [
+        "Uma tecnologia para entender e trabalhar com linguagem humana",
+        "Um editor de fotos",
+        "Um sistema de iluminação",
+        "Um jogo de computador"
+      ],
+      correct: 0,
+      explanation: "Essa área permite que computadores trabalhem com textos e linguagem humana."
+    },
+    {
+      question: "A IA pode ajudar na educação?",
+      answers: [
+        "Não, nunca",
+        "Sim, apoiando estudos e explicações",
+        "Somente em jogos",
+        "Apenas em computadores antigos"
+      ],
+      correct: 1,
+      explanation: "A IA pode ajudar a explicar conteúdos e apoiar atividades de aprendizagem."
+    },
+    {
+      question: "A inteligência artificial substitui completamente o pensamento humano?",
+      answers: [
+        "Sim, em todas as situações",
+        "Sim, porque nunca erra",
+        "Não, ela é uma ferramenta criada por pessoas",
+        "Não, porque não funciona"
+      ],
+      correct: 2,
+      explanation: "A IA é uma ferramenta. O pensamento crítico e as decisões humanas continuam importantes."
     }
   ];
 
@@ -199,14 +171,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const answersContainer = document.getElementById("answers");
   const feedback = document.getElementById("feedback");
   const nextButton = document.getElementById("nextQuestion");
-
   const quizContent = document.getElementById("quizContent");
   const quizResult = document.getElementById("quizResult");
-
   const resultTitle = document.getElementById("resultTitle");
   const resultText = document.getElementById("resultText");
   const finalScore = document.getElementById("finalScore");
   const restartButton = document.getElementById("restartQuiz");
+
+  if (!questionText || !answersContainer || !nextButton) {
+    console.error("Erro: elementos do quiz não encontrados. Confira os IDs no HTML.");
+    return;
+  }
 
   let currentQuestion = 0;
   let score = 0;
@@ -217,50 +192,42 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const question = questions[currentQuestion];
 
-    questionCounter.textContent =
-      `QUESTÃO ${String(currentQuestion + 1).padStart(2, "0")} DE 10`;
-
-    scoreLabel.textContent = `PONTOS: ${score}`;
-
-    progressBar.style.width =
-      `${((currentQuestion + 1) / questions.length) * 100}%`;
+    questionCounter.textContent = `Pergunta ${currentQuestion + 1} de ${questions.length}`;
+    scoreLabel.textContent = `Acertos: ${score}`;
+    progressBar.style.width = `${(currentQuestion / questions.length) * 100}%`;
 
     questionText.textContent = question.question;
-
     answersContainer.innerHTML = "";
-    feedback.textContent = "Escolha uma alternativa.";
+    feedback.textContent = "";
+    feedback.className = "feedback";
 
     nextButton.disabled = true;
+    nextButton.textContent = currentQuestion === questions.length - 1
+      ? "Ver resultado"
+      : "Próxima pergunta";
 
     question.answers.forEach((answer, index) => {
       const button = document.createElement("button");
 
+      button.type = "button";
       button.className = "answer-btn";
-      button.textContent =
-        `${String.fromCharCode(65 + index)}) ${answer}`;
+      button.textContent = answer;
 
-      button.addEventListener("click", () => {
-        checkAnswer(index);
-      });
+      button.addEventListener("click", () => selectAnswer(index));
 
       answersContainer.appendChild(button);
     });
-
-    nextButton.textContent =
-      currentQuestion === questions.length - 1
-        ? "Ver resultado →"
-        : "Próxima questão →";
   }
 
-  function checkAnswer(selectedIndex) {
+  function selectAnswer(selectedIndex) {
     if (answered) return;
 
     answered = true;
 
     const question = questions[currentQuestion];
-    const buttons = answersContainer.querySelectorAll(".answer-btn");
+    const answerButtons = answersContainer.querySelectorAll(".answer-btn");
 
-    buttons.forEach((button, index) => {
+    answerButtons.forEach((button, index) => {
       button.disabled = true;
 
       if (index === question.correct) {
@@ -275,77 +242,62 @@ document.addEventListener("DOMContentLoaded", () => {
     if (selectedIndex === question.correct) {
       score++;
       feedback.textContent = "Resposta correta! " + question.explanation;
+      feedback.classList.add("correct-feedback");
     } else {
-      feedback.textContent = "Não foi dessa vez. " + question.explanation;
+      feedback.textContent = "Não foi dessa vez! " + question.explanation;
+      feedback.classList.add("wrong-feedback");
     }
 
-    scoreLabel.textContent = `PONTOS: ${score}`;
+    scoreLabel.textContent = `Acertos: ${score}`;
     nextButton.disabled = false;
   }
 
   function showResult() {
-    quizContent.classList.add("hidden");
-    quizResult.classList.remove("hidden");
-
-    finalScore.textContent = `${score}/10`;
-
-    if (score === 10) {
-      resultTitle.textContent = "Conhecimento máximo!";
-      resultText.textContent =
-        "Você acertou todas as questões. Excelente domínio dos conceitos!";
-    } else if (score >= 7) {
-      resultTitle.textContent = "Muito bom!";
-      resultText.textContent =
-        "Você demonstrou um ótimo conhecimento sobre inteligência artificial.";
-    } else if (score >= 4) {
-      resultTitle.textContent = "Bom começo!";
-      resultText.textContent =
-        "Você já conhece alguns conceitos. Continue explorando o conteúdo!";
-    } else {
-      resultTitle.textContent = "Hora de explorar mais!";
-      resultText.textContent =
-        "Volte às seções do site, revise os conceitos e tente novamente.";
-    }
+    quizContent.hidden = true;
+    quizResult.hidden = false;
 
     progressBar.style.width = "100%";
-    questionCounter.textContent = "QUIZ CONCLUÍDO";
-    scoreLabel.textContent = `PONTOS: ${score}`;
+    finalScore.textContent = `${score}/${questions.length}`;
+
+    if (score === 10) {
+      resultTitle.textContent = "Excelente!";
+      resultText.textContent = "Você acertou todas as perguntas. Domina muito bem os conceitos de IA!";
+    } else if (score >= 7) {
+      resultTitle.textContent = "Muito bem!";
+      resultText.textContent = "Você tem um bom conhecimento sobre inteligência artificial.";
+    } else if (score >= 5) {
+      resultTitle.textContent = "Bom trabalho!";
+      resultText.textContent = "Você está aprendendo. Continue explorando os conteúdos!";
+    } else {
+      resultTitle.textContent = "Continue estudando!";
+      resultText.textContent = "Revise os conteúdos e tente novamente. Aprender também é errar.";
+    }
   }
 
   nextButton.addEventListener("click", () => {
     if (!answered) return;
 
-    if (currentQuestion < questions.length - 1) {
-      currentQuestion++;
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
       loadQuestion();
     } else {
       showResult();
     }
   });
 
-  restartButton.addEventListener("click", () => {
-    currentQuestion = 0;
-    score = 0;
-    answered = false;
+  if (restartButton) {
+    restartButton.addEventListener("click", () => {
+      currentQuestion = 0;
+      score = 0;
 
-    quizResult.classList.add("hidden");
-    quizContent.classList.remove("hidden");
+      quizContent.hidden = false;
+      quizResult.hidden = true;
 
-    loadQuestion();
-  });
+      loadQuestion();
+    });
+  }
 
   loadQuestion();
-
-
-  // =====================================
-  // ANO AUTOMÁTICO NO RODAPÉ
-  // =====================================
-
-  const copyright = document.querySelector(".copyright");
-
-  if (copyright) {
-    copyright.textContent =
-      `© ${new Date().getFullYear()} IA na Prática. Projeto educativo.`;
-  }
 
 });
