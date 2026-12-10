@@ -17,6 +17,10 @@
   scroll-behavior: smooth;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: Arial, sans-serif;
   background: var(--bg);
@@ -31,6 +35,13 @@ a {
 
 button, input {
   font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
 }
 
 .header {
@@ -263,6 +274,11 @@ h1 strong {
   padding: 0;
   margin: auto;
   overflow: hidden;
+  transition: border-color .3s, box-shadow .3s;
+}
+
+.chat:hover {
+  border-color: rgba(54, 213, 237, .35);
 }
 
 .chat-header {
@@ -368,6 +384,7 @@ h1 strong {
   padding: 0 15px 15px;
   color: var(--muted);
   font-size: 11px;
+  line-height: 1.6;
 }
 
 /* QUIZ */
@@ -414,10 +431,15 @@ h1 strong {
   opacity: .9;
 }
 
+.options button:focus-visible {
+  outline: 2px solid var(--cyan);
+}
+
 #quizResult {
   margin-top: 17px;
   font-weight: bold;
   font-size: 14px;
+  line-height: 1.7;
 }
 
 #nextQuestion {
@@ -447,6 +469,7 @@ footer {
   border-top: 1px solid var(--border);
   color: var(--muted);
   font-size: 13px;
+  line-height: 2;
 }
 
 footer strong {
@@ -470,10 +493,15 @@ footer strong {
 }
 
 @media(max-width:700px) {
+  .header {
+    position: relative;
+  }
+
   .hero {
     flex-direction: column;
     text-align: center;
     padding: 70px 7%;
+    min-height: auto;
   }
 
   .section {
@@ -492,6 +520,10 @@ footer strong {
 
   nav a {
     font-size: 11px;
+  }
+
+  .chat-header {
+    flex-wrap: wrap;
   }
 }
 
