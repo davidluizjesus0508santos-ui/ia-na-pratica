@@ -1,13 +1,16 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
 :root {
-  --background: #07111f;
-  --surface: #0d1b2d;
-  --surface-light: #12243a;
-  --blue: #3185ff;
-  --cyan: #36d5ed;
-  --white: #f4f7fb;
-  --muted: #a5b2c5;
-  --border: rgba(255,255,255,0.09);
+  --background: #050b18;
+  --surface: #0b1629;
+  --surface-light: #10223b;
+  --blue: #397bff;
+  --cyan: #42e8ff;
+  --purple: #8874ff;
+  --white: #f5f8ff;
+  --muted: #a6b5ca;
+  --border: rgba(135, 180, 255, .15);
 }
 
 * {
@@ -19,7 +22,10 @@
 
 body {
   font-family: 'Inter', sans-serif;
-  background: var(--background);
+  background:
+    radial-gradient(ellipse at 15% 5%, rgba(57,123,255,.10), transparent 35%),
+    radial-gradient(ellipse at 90% 35%, rgba(66,232,255,.06), transparent 30%),
+    var(--background);
   color: var(--white);
   line-height: 1.7;
 }
@@ -35,7 +41,7 @@ button {
 }
 
 .container {
-  width: min(1120px, 90%);
+  width: min(1150px, 90%);
   margin: auto;
 }
 
@@ -45,13 +51,13 @@ button {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(7,17,31,0.94);
-  backdrop-filter: blur(14px);
+  background: rgba(5,11,24,.88);
+  backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border);
 }
 
 .nav {
-  min-height: 76px;
+  min-height: 78px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -59,8 +65,8 @@ button {
 }
 
 .logo {
-  font-size: 23px;
-  font-weight: 800;
+  font-size: 24px;
+  font-weight: 900;
   letter-spacing: -1px;
 }
 
@@ -78,7 +84,7 @@ nav a {
   color: var(--muted);
   font-size: 13px;
   font-weight: 600;
-  transition: .2s;
+  transition: .25s;
 }
 
 nav a:hover {
@@ -99,26 +105,28 @@ nav a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 13px 21px;
-  border-radius: 9px;
+  padding: 13px 22px;
+  border-radius: 10px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
   border: 1px solid transparent;
-  transition: .25s;
+  transition: .3s;
 }
 
 .primary {
-  background: linear-gradient(120deg, var(--blue), #1765dc);
+  background: linear-gradient(110deg, #397bff, #2870e9, #42cfff);
   color: white;
+  box-shadow: 0 8px 25px rgba(57,123,255,.2);
 }
 
 .primary:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(49,133,255,.25);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px rgba(66,232,255,.25);
 }
 
 .secondary {
   border-color: var(--border);
+  background: rgba(255,255,255,.03);
   color: white;
 }
 
@@ -130,12 +138,12 @@ nav a:hover {
 /* HERO */
 
 .hero {
-  min-height: 620px;
+  min-height: 630px;
   display: flex;
   align-items: center;
   background:
-    radial-gradient(circle at 80% 35%, rgba(49,133,255,.16), transparent 32%),
-    radial-gradient(circle at 20% 90%, rgba(54,213,237,.08), transparent 30%);
+    radial-gradient(circle at 80% 40%, rgba(57,123,255,.20), transparent 35%),
+    radial-gradient(circle at 15% 80%, rgba(136,116,255,.10), transparent 30%);
 }
 
 .hero-content {
@@ -150,20 +158,20 @@ nav a:hover {
   display: inline-block;
   color: var(--cyan);
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: 2px;
   margin-bottom: 18px;
 }
 
 .hero h1 {
-  font-size: clamp(37px, 5vw, 60px);
-  line-height: 1.12;
-  letter-spacing: -2px;
-  margin-bottom: 22px;
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.1;
+  letter-spacing: -2.5px;
+  margin-bottom: 23px;
 }
 
 .hero h1 span {
-  background: linear-gradient(90deg, var(--blue), var(--cyan));
+  background: linear-gradient(90deg, #4389ff, #42e8ff, #a99aff);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -179,7 +187,7 @@ nav a:hover {
 .hero-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 13px;
 }
 
 .hero-visual {
@@ -189,13 +197,15 @@ nav a:hover {
 
 .visual-card {
   width: 100%;
-  max-width: 340px;
-  min-height: 340px;
+  max-width: 350px;
+  min-height: 350px;
   padding: 35px;
-  border: 1px solid rgba(54,213,237,.25);
-  border-radius: 22px;
-  background: linear-gradient(145deg, #122b48, #0b1728);
-  box-shadow: 0 25px 70px rgba(0,0,0,.3);
+  border: 1px solid rgba(66,232,255,.25);
+  border-radius: 24px;
+  background: linear-gradient(145deg, #132b4c, #0a1426 75%);
+  box-shadow:
+    0 25px 80px rgba(0,0,0,.4),
+    0 0 45px rgba(57,123,255,.12);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -207,7 +217,7 @@ nav a:hover {
   display: grid;
   place-items: center;
   border-radius: 18px;
-  background: rgba(49,133,255,.18);
+  background: linear-gradient(135deg, rgba(57,123,255,.3), rgba(66,232,255,.15));
   color: var(--cyan);
   font-size: 35px;
   margin-bottom: 25px;
@@ -226,7 +236,7 @@ nav a:hover {
 .visual-line {
   height: 3px;
   width: 100%;
-  background: linear-gradient(90deg, var(--blue), var(--cyan));
+  background: linear-gradient(90deg, var(--blue), var(--cyan), var(--purple));
   border-radius: 10px;
   margin: 35px 0 20px;
 }
@@ -236,28 +246,28 @@ nav a:hover {
   justify-content: space-between;
   color: var(--muted);
   font-size: 9px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 1px;
 }
 
 /* SEÇÕES */
 
 .section {
-  padding: 100px 0;
+  padding: 105px 0;
 }
 
 .section-heading {
   text-align: center;
-  max-width: 650px;
-  margin: 0 auto 50px;
+  max-width: 700px;
+  margin: 0 auto 55px;
 }
 
 .section-heading h2,
 .lab-content h2,
 .about-content h2 {
-  font-size: clamp(28px, 4vw, 40px);
+  font-size: clamp(29px, 4vw, 43px);
   line-height: 1.2;
-  letter-spacing: -1px;
+  letter-spacing: -1.5px;
   margin-bottom: 15px;
 }
 
@@ -271,73 +281,108 @@ nav a:hover {
 .cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  gap: 20px;
 }
 
 .card {
-  background: var(--surface);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #0d1d34, #091426);
   border: 1px solid var(--border);
   padding: 28px;
-  border-radius: 15px;
-  transition: .25s;
+  border-radius: 17px;
+  transition: .3s;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--blue), var(--cyan), transparent);
+  opacity: 0;
+  transition: .3s;
 }
 
 .card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(54,213,237,.4);
-  background: var(--surface-light);
+  transform: translateY(-7px);
+  border-color: rgba(66,232,255,.4);
+  background: linear-gradient(145deg, #132b49, #0b192d);
+  box-shadow: 0 15px 40px rgba(0,0,0,.25);
+}
+
+.card:hover::before {
+  opacity: 1;
 }
 
 .card-icon {
-  font-size: 28px;
-  margin-bottom: 15px;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(57,123,255,.2), rgba(66,232,255,.12));
+  border: 1px solid rgba(66,232,255,.12);
+  font-size: 26px;
+  margin-bottom: 19px;
 }
 
 .card h3 {
   font-size: 17px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+  line-height: 1.4;
 }
 
 .card p {
   color: var(--muted);
   font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.card p strong {
+  color: var(--cyan);
 }
 
 /* FERRAMENTAS */
 
 .dark-section {
-  background: #091625;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(57,123,255,.08), transparent 30%),
+    #071222;
 }
 
 .tool-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+  gap: 18px;
 }
 
 .tool-card {
-  background: var(--surface);
+  background: linear-gradient(145deg, #10213a, #0a1729);
   border: 1px solid var(--border);
-  padding: 25px;
-  border-radius: 15px;
-  transition: .25s;
+  padding: 26px;
+  border-radius: 17px;
+  transition: .3s;
 }
 
 .tool-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-6px);
   border-color: var(--blue);
+  box-shadow: 0 15px 35px rgba(0,0,0,.2);
 }
 
 .tool-symbol {
-  width: 45px;
-  height: 45px;
+  width: 47px;
+  height: 47px;
   display: grid;
   place-items: center;
-  border-radius: 12px;
-  background: rgba(49,133,255,.17);
-  color: var(--cyan);
-  font-weight: 800;
-  font-size: 22px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #397bff, #42cfff);
+  color: white;
+  font-weight: 900;
+  font-size: 21px;
   margin-bottom: 20px;
 }
 
@@ -356,7 +401,7 @@ nav a:hover {
   display: inline-block;
   color: var(--cyan);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
   margin-top: 17px;
 }
 
@@ -365,19 +410,25 @@ nav a:hover {
 .curiosity-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
+  gap: 20px;
 }
 
 .curiosity {
-  padding: 28px;
-  background: var(--surface);
+  padding: 30px;
+  background: linear-gradient(145deg, #10213a, #0a1729);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 16px;
+  transition: .3s;
+}
+
+.curiosity:hover {
+  border-color: var(--purple);
+  transform: translateY(-4px);
 }
 
 .curiosity span {
   color: var(--cyan);
-  font-weight: 800;
+  font-weight: 900;
   font-size: 13px;
 }
 
@@ -394,7 +445,9 @@ nav a:hover {
 /* LABORATÓRIO */
 
 .laboratory {
-  background: linear-gradient(110deg, #0b1e34, #0a1727);
+  background:
+    radial-gradient(circle at 80% 50%, rgba(136,116,255,.10), transparent 35%),
+    linear-gradient(110deg, #0c1c33, #081426);
 }
 
 .lab-content {
@@ -411,9 +464,10 @@ nav a:hover {
 
 .prompt-box {
   padding: 30px;
-  border: 1px solid rgba(54,213,237,.25);
-  border-radius: 17px;
-  background: rgba(7,17,31,.7);
+  border: 1px solid rgba(66,232,255,.22);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #10243e, #081426);
+  box-shadow: 0 15px 45px rgba(0,0,0,.2);
 }
 
 .prompt-box h3 {
@@ -424,7 +478,8 @@ nav a:hover {
   color: var(--muted);
   font-size: 14px;
   padding: 18px;
-  background: var(--surface-light);
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--border);
   border-radius: 10px;
   margin-bottom: 20px;
 }
@@ -444,9 +499,10 @@ nav a:hover {
 
 .quiz-box {
   padding: 35px;
-  background: var(--surface);
+  background: linear-gradient(145deg, #10213a, #091426);
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.2);
 }
 
 .quiz-top {
@@ -459,7 +515,7 @@ nav a:hover {
 
 .progress {
   width: 100%;
-  height: 6px;
+  height: 7px;
   background: #203249;
   border-radius: 10px;
   overflow: hidden;
@@ -480,22 +536,23 @@ nav a:hover {
 
 .answers {
   display: grid;
-  gap: 10px;
+  gap: 11px;
 }
 
 .answer {
   width: 100%;
-  padding: 14px;
+  padding: 15px;
   text-align: left;
   color: var(--white);
-  background: var(--surface-light);
+  background: rgba(255,255,255,.04);
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: 10px;
   transition: .2s;
 }
 
 .answer:hover:not(:disabled) {
   border-color: var(--cyan);
+  background: rgba(66,232,255,.06);
 }
 
 .answer.correct {
@@ -520,9 +577,10 @@ nav a:hover {
 
 .result {
   margin-top: 20px;
-  padding: 20px;
+  padding: 22px;
   background: var(--surface-light);
-  border-radius: 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
   text-align: center;
 }
 
@@ -533,12 +591,14 @@ nav a:hover {
 /* SOBRE */
 
 .about {
-  background: #091625;
+  background:
+    radial-gradient(circle at 50% 100%, rgba(57,123,255,.12), transparent 50%),
+    #081426;
   text-align: center;
 }
 
 .about-content {
-  max-width: 700px;
+  max-width: 720px;
 }
 
 .about-content p {
@@ -551,7 +611,8 @@ nav a:hover {
 
 .footer {
   border-top: 1px solid var(--border);
-  padding: 35px 0;
+  padding: 40px 0;
+  background: #040a14;
 }
 
 .footer-content {
@@ -584,6 +645,10 @@ nav a:hover {
   .tool-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 700px) {
@@ -594,11 +659,11 @@ nav a:hover {
   nav {
     display: none;
     position: absolute;
-    top: 76px;
+    top: 78px;
     left: 0;
     width: 100%;
     padding: 25px;
-    background: #091625;
+    background: #081426;
     flex-direction: column;
     align-items: flex-start;
     border-bottom: 1px solid var(--border);
@@ -626,14 +691,8 @@ nav a:hover {
     display: none;
   }
 
-  .cards {
-    grid-template-columns: 1fr;
-  }
-
-  .curiosity-grid {
-    grid-template-columns: 1fr;
-  }
-
+  .cards,
+  .curiosity-grid,
   .tool-grid {
     grid-template-columns: 1fr;
   }
@@ -647,6 +706,6 @@ nav a:hover {
   }
 
   .hero h1 {
-    font-size: 39px;
+    font-size: 40px;
   }
 }
