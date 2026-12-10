@@ -1,711 +1,540 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-
-:root {
-  --background: #050b18;
-  --surface: #0b1629;
-  --surface-light: #10223b;
-  --blue: #397bff;
-  --cyan: #42e8ff;
-  --purple: #8874ff;
-  --white: #f5f8ff;
-  --muted: #a6b5ca;
-  --border: rgba(135, 180, 255, .15);
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: 'Inter', sans-serif;
-  background:
-    radial-gradient(ellipse at 15% 5%, rgba(57,123,255,.10), transparent 35%),
-    radial-gradient(ellipse at 90% 35%, rgba(66,232,255,.06), transparent 30%),
-    var(--background);
-  color: var(--white);
-  line-height: 1.7;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font-family: inherit;
-  cursor: pointer;
-}
-
-.container {
-  width: min(1150px, 90%);
-  margin: auto;
-}
-
-/* MENU */
-
-.header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(5,11,24,.88);
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--border);
-}
-
-.nav {
-  min-height: 78px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-}
-
-.logo {
-  font-size: 24px;
-  font-weight: 900;
-  letter-spacing: -1px;
-}
-
-.logo span {
-  color: var(--cyan);
-}
-
-nav {
-  display: flex;
-  align-items: center;
-  gap: 25px;
-}
-
-nav a {
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
-  transition: .25s;
-}
-
-nav a:hover {
-  color: var(--cyan);
-}
-
-.menu-btn {
-  display: none;
-  color: white;
-  background: none;
-  border: 0;
-  font-size: 25px;
-}
-
-/* BOTÕES */
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 13px 22px;
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 800;
-  border: 1px solid transparent;
-  transition: .3s;
-}
-
-.primary {
-  background: linear-gradient(110deg, #397bff, #2870e9, #42cfff);
-  color: white;
-  box-shadow: 0 8px 25px rgba(57,123,255,.2);
-}
-
-.primary:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 35px rgba(66,232,255,.25);
-}
-
-.secondary {
-  border-color: var(--border);
-  background: rgba(255,255,255,.03);
-  color: white;
-}
-
-.secondary:hover {
-  border-color: var(--cyan);
-  color: var(--cyan);
-}
-
-/* HERO */
-
-.hero {
-  min-height: 630px;
-  display: flex;
-  align-items: center;
-  background:
-    radial-gradient(circle at 80% 40%, rgba(57,123,255,.20), transparent 35%),
-    radial-gradient(circle at 15% 80%, rgba(136,116,255,.10), transparent 30%);
-}
-
-.hero-content {
-  display: grid;
-  grid-template-columns: 1.2fr .8fr;
-  align-items: center;
-  gap: 70px;
-  padding: 90px 0;
-}
-
-.tag {
-  display: inline-block;
-  color: var(--cyan);
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  margin-bottom: 18px;
-}
-
-.hero h1 {
-  font-size: clamp(38px, 5vw, 64px);
-  line-height: 1.1;
-  letter-spacing: -2.5px;
-  margin-bottom: 23px;
-}
-
-.hero h1 span {
-  background: linear-gradient(90deg, #4389ff, #42e8ff, #a99aff);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-.hero-text > p {
-  max-width: 570px;
-  color: var(--muted);
-  font-size: 15px;
-  margin-bottom: 30px;
-}
-
-.hero-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 13px;
-}
-
-.hero-visual {
-  display: flex;
-  justify-content: center;
-}
-
-.visual-card {
-  width: 100%;
-  max-width: 350px;
-  min-height: 350px;
-  padding: 35px;
-  border: 1px solid rgba(66,232,255,.25);
-  border-radius: 24px;
-  background: linear-gradient(145deg, #132b4c, #0a1426 75%);
-  box-shadow:
-    0 25px 80px rgba(0,0,0,.4),
-    0 0 45px rgba(57,123,255,.12);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.visual-icon {
-  width: 65px;
-  height: 65px;
-  display: grid;
-  place-items: center;
-  border-radius: 18px;
-  background: linear-gradient(135deg, rgba(57,123,255,.3), rgba(66,232,255,.15));
-  color: var(--cyan);
-  font-size: 35px;
-  margin-bottom: 25px;
-}
-
-.visual-card h3 {
-  font-size: 23px;
-  margin-bottom: 8px;
-}
-
-.visual-card p {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.visual-line {
-  height: 3px;
-  width: 100%;
-  background: linear-gradient(90deg, var(--blue), var(--cyan), var(--purple));
-  border-radius: 10px;
-  margin: 35px 0 20px;
-}
-
-.visual-footer {
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-/* SEÇÕES */
-
-.section {
-  padding: 105px 0;
-}
-
-.section-heading {
-  text-align: center;
-  max-width: 700px;
-  margin: 0 auto 55px;
-}
-
-.section-heading h2,
-.lab-content h2,
-.about-content h2 {
-  font-size: clamp(29px, 4vw, 43px);
-  line-height: 1.2;
-  letter-spacing: -1.5px;
-  margin-bottom: 15px;
-}
-
-.section-heading p {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-/* CARDS */
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.card {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(145deg, #0d1d34, #091426);
-  border: 1px solid var(--border);
-  padding: 28px;
-  border-radius: 17px;
-  transition: .3s;
-}
-
-.card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--blue), var(--cyan), transparent);
-  opacity: 0;
-  transition: .3s;
-}
-
-.card:hover {
-  transform: translateY(-7px);
-  border-color: rgba(66,232,255,.4);
-  background: linear-gradient(145deg, #132b49, #0b192d);
-  box-shadow: 0 15px 40px rgba(0,0,0,.25);
-}
-
-.card:hover::before {
-  opacity: 1;
-}
-
-.card-icon {
-  width: 52px;
-  height: 52px;
-  display: grid;
-  place-items: center;
-  border-radius: 14px;
-  background: linear-gradient(135deg, rgba(57,123,255,.2), rgba(66,232,255,.12));
-  border: 1px solid rgba(66,232,255,.12);
-  font-size: 26px;
-  margin-bottom: 19px;
-}
-
-.card h3 {
-  font-size: 17px;
-  margin-bottom: 12px;
-  line-height: 1.4;
-}
-
-.card p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 12px;
-}
-
-.card p strong {
-  color: var(--cyan);
-}
-
-/* FERRAMENTAS */
-
-.dark-section {
-  background:
-    radial-gradient(circle at 10% 20%, rgba(57,123,255,.08), transparent 30%),
-    #071222;
-}
-
-.tool-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-}
-
-.tool-card {
-  background: linear-gradient(145deg, #10213a, #0a1729);
-  border: 1px solid var(--border);
-  padding: 26px;
-  border-radius: 17px;
-  transition: .3s;
-}
-
-.tool-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--blue);
-  box-shadow: 0 15px 35px rgba(0,0,0,.2);
-}
-
-.tool-symbol {
-  width: 47px;
-  height: 47px;
-  display: grid;
-  place-items: center;
-  border-radius: 13px;
-  background: linear-gradient(135deg, #397bff, #42cfff);
-  color: white;
-  font-weight: 900;
-  font-size: 21px;
-  margin-bottom: 20px;
-}
-
-.tool-card h3 {
-  font-size: 16px;
-  margin-bottom: 10px;
-}
-
-.tool-card p {
-  color: var(--muted);
-  font-size: 12px;
-  min-height: 90px;
-}
-
-.tool-card a {
-  display: inline-block;
-  color: var(--cyan);
-  font-size: 12px;
-  font-weight: 800;
-  margin-top: 17px;
-}
-
-/* CURIOSIDADES */
-
-.curiosity-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-
-.curiosity {
-  padding: 30px;
-  background: linear-gradient(145deg, #10213a, #0a1729);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  transition: .3s;
-}
-
-.curiosity:hover {
-  border-color: var(--purple);
-  transform: translateY(-4px);
-}
-
-.curiosity span {
-  color: var(--cyan);
-  font-weight: 900;
-  font-size: 13px;
-}
-
-.curiosity h3 {
-  margin: 10px 0;
-  font-size: 19px;
-}
-
-.curiosity p {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-/* LABORATÓRIO */
-
-.laboratory {
-  background:
-    radial-gradient(circle at 80% 50%, rgba(136,116,255,.10), transparent 35%),
-    linear-gradient(110deg, #0c1c33, #081426);
-}
-
-.lab-content {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 60px;
-}
-
-.lab-content > div:first-child p {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.prompt-box {
-  padding: 30px;
-  border: 1px solid rgba(66,232,255,.22);
-  border-radius: 18px;
-  background: linear-gradient(145deg, #10243e, #081426);
-  box-shadow: 0 15px 45px rgba(0,0,0,.2);
-}
-
-.prompt-box h3 {
-  margin-bottom: 15px;
-}
-
-.prompt-example {
-  color: var(--muted);
-  font-size: 14px;
-  padding: 18px;
-  background: rgba(255,255,255,.04);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  margin-bottom: 20px;
-}
-
-.copy-message {
-  display: block;
-  color: var(--cyan);
-  font-size: 12px;
-  margin-top: 12px;
-}
-
-/* QUIZ */
-
-.quiz-container {
-  max-width: 800px;
-}
-
-.quiz-box {
-  padding: 35px;
-  background: linear-gradient(145deg, #10213a, #091426);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  box-shadow: 0 20px 50px rgba(0,0,0,.2);
-}
-
-.quiz-top {
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 12px;
-  margin-bottom: 15px;
-}
-
-.progress {
-  width: 100%;
-  height: 7px;
-  background: #203249;
-  border-radius: 10px;
-  overflow: hidden;
-  margin-bottom: 30px;
-}
-
-#progressBar {
-  width: 10%;
-  height: 100%;
-  background: linear-gradient(90deg, var(--blue), var(--cyan));
-  transition: .3s;
-}
-
-.quiz-box h3 {
-  font-size: 20px;
-  margin-bottom: 22px;
-}
-
-.answers {
-  display: grid;
-  gap: 11px;
-}
-
-.answer {
-  width: 100%;
-  padding: 15px;
-  text-align: left;
-  color: var(--white);
-  background: rgba(255,255,255,.04);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  transition: .2s;
-}
-
-.answer:hover:not(:disabled) {
-  border-color: var(--cyan);
-  background: rgba(66,232,255,.06);
-}
-
-.answer.correct {
-  border-color: #28c982;
-  background: rgba(40,201,130,.12);
-}
-
-.answer.wrong {
-  border-color: #ff6565;
-  background: rgba(255,101,101,.12);
-}
-
-.answer:disabled {
-  cursor: default;
-}
-
-.feedback {
-  min-height: 30px;
-  margin: 15px 0;
-  font-size: 13px;
-}
-
-.result {
-  margin-top: 20px;
-  padding: 22px;
-  background: var(--surface-light);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  text-align: center;
-}
-
-.hidden {
-  display: none;
-}
-
-/* SOBRE */
-
-.about {
-  background:
-    radial-gradient(circle at 50% 100%, rgba(57,123,255,.12), transparent 50%),
-    #081426;
-  text-align: center;
-}
-
-.about-content {
-  max-width: 720px;
-}
-
-.about-content p {
-  color: var(--muted);
-  margin-top: 15px;
-  font-size: 14px;
-}
-
-/* RODAPÉ */
-
-.footer {
-  border-top: 1px solid var(--border);
-  padding: 40px 0;
-  background: #040a14;
-}
-
-.footer-content {
-  text-align: center;
-}
-
-.footer-content p {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 8px;
-}
-
-.copyright {
-  opacity: .6;
-  font-size: 11px !important;
-  margin-top: 18px !important;
-}
-
-/* RESPONSIVIDADE */
-
-@media (max-width: 900px) {
-  nav {
-    gap: 12px;
-  }
-
-  nav a {
-    font-size: 11px;
-  }
-
-  .tool-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .cards {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 700px) {
-  .menu-btn {
-    display: block;
-  }
-
-  nav {
-    display: none;
-    position: absolute;
-    top: 78px;
-    left: 0;
-    width: 100%;
-    padding: 25px;
-    background: #081426;
-    flex-direction: column;
-    align-items: flex-start;
-    border-bottom: 1px solid var(--border);
-  }
-
-  nav.active {
-    display: flex;
-  }
-
-  .hero-content,
-  .lab-content {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
-  .hero {
-    min-height: auto;
-  }
-
-  .hero-content {
-    padding: 75px 0;
-  }
-
-  .hero-visual {
-    display: none;
-  }
-
-  .cards,
-  .curiosity-grid,
-  .tool-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .section {
-    padding: 75px 0;
-  }
-
-  .quiz-box {
-    padding: 22px;
-  }
-
-  .hero h1 {
-    font-size: 40px;
-  }
-}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IA na Prática: aprenda sobre inteligência artificial, ferramentas, aplicações e criação de prompts.">
+  <title>IA na Prática | Explore o futuro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container nav-container">
+      <a href="#inicio" class="logo">
+        <span class="logo-mark">IA</span>
+        <span>IA <strong>NA PRÁTICA</strong></span>
+      </a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="nav">
+        <a href="#inicio">Início</a>
+        <a href="#aprenda">Aprenda</a>
+        <a href="#ferramentas">Ferramentas</a>
+        <a href="#laboratorio">Laboratório</a>
+        <a href="#curiosidades">Curiosidades</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-glow"></div>
+      <div class="container hero-content">
+        <div class="eyebrow"><span class="status-dot"></span> CONHECIMENTO • TECNOLOGIA • FUTURO</div>
+        <h1>O futuro está sendo construído. <span>Aprenda a entender.</span></h1>
+        <p>
+          Descubra como a inteligência artificial funciona, conheça suas aplicações
+          e explore ferramentas que estão transformando o mundo.
+        </p>
+        <div class="hero-actions">
+          <a href="#aprenda" class="btn btn-primary">Começar a explorar <span>→</span></a>
+          <a href="#ferramentas" class="btn btn-secondary">Conhecer ferramentas</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>20+</strong><span>Temas para explorar</span></div>
+          <div><strong>08</strong><span>Ferramentas apresentadas</span></div>
+          <div><strong>10</strong><span>Questões no quiz</span></div>
+        </div>
+      </div>
+      <div class="hero-decoration decoration-one"></div>
+      <div class="hero-decoration decoration-two"></div>
+    </section>
+
+    <section class="section intro-section">
+      <div class="container intro-grid">
+        <div>
+          <span class="section-tag">ENTENDA A TECNOLOGIA</span>
+          <h2>O que é <span>inteligência artificial?</span></h2>
+        </div>
+        <div class="intro-text">
+          <p>
+            Inteligência Artificial, ou IA, é uma área da computação que desenvolve
+            sistemas capazes de realizar tarefas que normalmente exigem habilidades
+            humanas, como reconhecer imagens, compreender textos, identificar padrões
+            e produzir conteúdos.
+          </p>
+          <p>
+            Ela está presente em diversas atividades do cotidiano, desde recomendações
+            de vídeos até pesquisas científicas.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="aprenda">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="section-tag">APRENDA E DESCUBRA</span>
+            <h2>Conheça o universo da <span>IA</span></h2>
+            <p>Explore conceitos e aplicações que ajudam a explicar essa tecnologia.</p>
+          </div>
+          <span class="section-number">01 / CONHECIMENTO</span>
+        </div>
+
+        <div class="cards">
+
+          <article class="card">
+            <span class="card-number">01</span>
+            <div class="card-icon">ML</div>
+            <h3>Machine Learning</h3>
+            <p>Aprendizado de máquina. Sistemas identificam padrões em dados e melhoram suas respostas com exemplos.</p>
+            <span class="card-example">Exemplo: recomendações de vídeos e músicas.</span>
+          </article>
+
+          <article class="card">
+            <span class="card-number">02</span>
+            <div class="card-icon">DL</div>
+            <h3>Deep Learning</h3>
+            <p>Aprendizado profundo que utiliza redes neurais artificiais com várias camadas para identificar padrões complexos.</p>
+            <span class="card-example">Exemplo: reconhecimento de fala e imagens.</span>
+          </article>
+
+          <article class="card">
+            <span class="card-number">03</span>
+            <div class="card-icon">CV</div>
+            <h3>Visão Computacional</h3>
+            <p>Permite que computadores analisem imagens e vídeos para identificar objetos, pessoas e situações.</p>
+            <span class="card-example">Exemplo: reconhecimento de placas de trânsito.</span>
+          </article>
+
+          <article class="card">
+            <span class="card-number">04</span>
+            <div class="card-icon">NLP</div>
+            <h3>Processamento de Linguagem Natural</h3>
+            <p>Área que permite aos computadores interpretar, analisar e produzir textos em linguagem humana.</p>
+            <span class="card-example">Exemplo: tradução automática de idiomas.</span>
+          </article>
+
+          <article class="card">
+            <span class="card-number">05</span>
+            <div class="card-icon">IA+</div>
+            <h3>IA Generativa</h3>
+            <p>Cria novos conteúdos com base em padrões aprendidos durante o treinamento.</p>
+            <span class="card-example">Exemplo: geração de textos, imagens e áudios.</span>
+          </article>
+
+          <article class="card">
+            <span class="card-number">06</span>
+            <div class="card-icon">RB</div>
+            <h3>Robótica e IA</h3>
+            <p>Combina inteligência artificial e robôs para realizar tarefas com diferentes níveis de autonomia.</p>
+            <span class="card-example">Exemplo: robôs utilizados em fábricas.</span>
+          </article>
+
+          <article class="card">
+            <span class="card-number">07</span>
+            <div class="card-icon">VA</div>
+            <h3>Veículos Autônomos</h3>
+            <p>Utilizam sensores e sistemas inteligentes para interpretar o ambiente e auxiliar na navegação.</p>
+            <span class="card-example">Exemplo: tecnologias de direção assistida.</span>
+          </article>
+
+          <article class="card">
+            <span class="card-number">08</span>
+            <div class="card-icon">MD</div>
+            <h3>IA na Medicina</h3>
+            <p>Ajuda profissionais a analisar exames, organizar informações e pesquisar possibilidades de diagnóstico.</p>
+            <span class="card-example">Exemplo: análise de imagens médicas.</span>
+          </article>
+
+          <article class="card">
+            <span class="card-number">09</span>
+            <div class="card-icon">JG</div>
+            <h3>IA nos Jogos</h3>
+            <p>Controla personagens, adapta desafios e cria comportamentos para tornar jogos mais dinâmicos.</p>
+            <span class="card-example">Exemplo: personagens controlados pelo computador.</span>
+          </article>
+
+          <article class="card">
+            <span class="card-number">10</span>
+            <div class="card-icon">VO</div>
+            <h3>Reconhecimento de Voz</h3>
+            <p>Transforma a fala em informações que os computadores conseguem interpretar.</p>
+            <span class="card-example">Exemplo: transcrição automática de áudio.</span>
+          </article>
+
+          <article class="card">
+            <span class="card-number">11</span>
+            <div class="card-icon">SD</div>
+            <h3>Segurança Digital</h3>
+            <p>Analisa padrões de comportamento para ajudar a identificar atividades suspeitas em sistemas.</p>
+            <span class="card-example">Exemplo: detecção de transações incomuns.</span>
+          </article>
+
+          <article class="card">
+            <span class="card-number">12</span>
+            <div class="card-icon">MA</div>
+            <h3>IA no Meio Ambiente</h3>
+            <p>Ajuda a analisar dados ambientais e acompanhar mudanças nos ecossistemas.</p>
+            <span class="card-example">Exemplo: monitoramento de desmatamento.</span>
+          </article>
+
+          <article class="card">
+            <span class="card-number">13</span>
+            <div class="card-icon">ED</div>
+            <h3>IA na Educação</h3>
+            <p>Pode apoiar o ensino, organizar materiais e oferecer diferentes formas de estudar.</p>
+            <span class="card-example">Exemplo: plataformas de aprendizagem adaptativa.</span>
+          </article>
+
+          <article class="card">
+            <span class="card-number">14</span>
+            <div class="card-icon">ES</div>
+            <h3>IA no Esporte</h3>
+            <p>Analisa informações de partidas e movimentos para auxiliar treinamentos e estratégias.</p>
+            <span class="card-example">Exemplo: análise de desempenho de atletas.</span>
+          </article>
+
+          <article class="card">
+            <span class="card-number">15</span>
+            <div class="card-icon">AG</div>
+            <h3>IA na Agricultura</h3>
+            <p>Ajuda a observar plantações, analisar condições do solo e planejar atividades agrícolas.</p>
+            <span class="card-example">Exemplo: identificação de problemas nas plantações.</span>
+          </article>
+
+          <article class="card">
+            <span class="card-number">16</span>
+            <div class="card-icon">IN</div>
+            <h3>IA nas Indústrias</h3>
+            <p>Analisa processos de produção e pode identificar falhas antes que causem grandes problemas.</p>
+            <span class="card-example">Exemplo: manutenção preditiva.</span>
+          </article>
+
+          <article class="card">
+            <span class="card-number">17</span>
+            <div class="card-icon">MT</div>
+            <h3>Previsão do Tempo</h3>
+            <p>Modelos computacionais analisam grandes quantidades de dados meteorológicos.</p>
+            <span class="card-example">Exemplo: previsão de condições climáticas.</span>
+          </article>
+
+          <article class="card">
+            <span class="card-number">18</span>
+            <div class="card-icon">AR</div>
+            <h3>IA na Arte e Design</h3>
+            <p>Ferramentas inteligentes auxiliam na criação e edição de conteúdos visuais e sonoros.</p>
+            <span class="card-example">Exemplo: criação de ilustrações digitais.</span>
+          </article>
+
+          <article class="card">
+            <span class="card-number">19</span>
+            <div class="card-icon">FI</div>
+            <h3>IA nas Finanças</h3>
+            <p>Ajuda a analisar dados financeiros, reconhecer padrões e identificar possíveis fraudes.</p>
+            <span class="card-example">Exemplo: monitoramento de movimentações suspeitas.</span>
+          </article>
+
+          <article class="card">
+            <span class="card-number">20</span>
+            <div class="card-icon">GE</div>
+            <h3>IA na Geografia</h3>
+            <p>Analisa imagens de satélite, mapas e dados espaciais para compreender transformações no território.</p>
+            <span class="card-example">Exemplo: acompanhamento da expansão urbana.</span>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section tools-section" id="ferramentas">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="section-tag">TECNOLOGIA EM AÇÃO</span>
+            <h2>Ferramentas de <span>inteligência artificial</span></h2>
+            <p>Conheça algumas plataformas e suas principais utilidades.</p>
+          </div>
+          <span class="section-number">02 / FERRAMENTAS</span>
+        </div>
+
+        <div class="tools-grid">
+          <article class="tool-card">
+            <div class="tool-symbol">G</div>
+            <h3>ChatGPT</h3>
+            <p>Auxilia em explicações, ideias, textos, estudos e diferentes tarefas.</p>
+            <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Conhecer ferramenta ↗</a>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-symbol">C</div>
+            <h3>Claude</h3>
+            <p>Assistente de IA que pode ajudar a analisar textos, organizar ideias e escrever.</p>
+            <a href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Conhecer ferramenta ↗</a>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-symbol">G</div>
+            <h3>Gemini</h3>
+            <p>Ferramenta do Google para conversar, pesquisar ideias e trabalhar com informações.</p>
+            <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Conhecer ferramenta ↗</a>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-symbol">C</div>
+            <h3>Canva</h3>
+            <p>Plataforma de design com recursos inteligentes para criar materiais visuais.</p>
+            <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">Conhecer ferramenta ↗</a>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-symbol">D</div>
+            <h3>DeepL</h3>
+            <p>Ferramenta de tradução que utiliza tecnologia para interpretar idiomas.</p>
+            <a href="https://www.deepl.com/" target="_blank" rel="noopener noreferrer">Conhecer ferramenta ↗</a>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-symbol">G</div>
+            <h3>Grammarly</h3>
+            <p>Auxilia na revisão de textos, gramática, clareza e escrita em inglês.</p>
+            <a href="https://www.grammarly.com/" target="_blank" rel="noopener noreferrer">Conhecer ferramenta ↗</a>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-symbol">P</div>
+            <h3>Perplexity</h3>
+            <p>Ferramenta de pesquisa que organiza respostas e apresenta referências.</p>
+            <a href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">Conhecer ferramenta ↗</a>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-symbol">A</div>
+            <h3>Adobe Firefly</h3>
+            <p>Ferramenta criativa com recursos de geração e edição de imagens.</p>
+            <a href="https://firefly.adobe.com/" target="_blank" rel="noopener noreferrer">Conhecer ferramenta ↗</a>
+          </article>
+        </div>
+        <p class="notice">As ferramentas possuem recursos, condições de uso e limites próprios. Consulte os sites oficiais.</p>
+      </div>
+    </section>
+
+    <section class="section lab-section" id="laboratorio">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="section-tag">APRENDA FAZENDO</span>
+            <h2>Laboratório de <span>prompts</span></h2>
+            <p>Um bom comando pode fazer diferença na qualidade de uma resposta.</p>
+          </div>
+          <span class="section-number">03 / PRÁTICA</span>
+        </div>
+
+        <div class="lab-intro">
+          <div>
+            <span class="lab-label">O QUE É UM PROMPT?</span>
+            <h3>Uma instrução enviada a uma ferramenta de IA.</h3>
+            <p>Um prompt claro informa o objetivo, o contexto e o formato desejado. Veja alguns exemplos que você pode copiar e estudar.</p>
+          </div>
+          <div class="prompt-decoration">{" "}<span>&lt;</span> PROMPT <span>/&gt;</span></div>
+        </div>
+
+        <div class="prompt-grid">
+          <article class="prompt-card">
+            <span class="prompt-category">EDUCAÇÃO</span>
+            <h3>Professor particular</h3>
+            <p class="prompt-text">Explique o conteúdo de [assunto] como se eu estivesse no 6º ano. Use exemplos simples, organize em etapas e termine com três perguntas para testar meu conhecimento.</p>
+            <button class="copy-btn" data-copy="Explique o conteúdo de [assunto] como se eu estivesse no 6º ano. Use exemplos simples, organize em etapas e termine com três perguntas para testar meu conhecimento.">Copiar prompt <span>⧉</span></button>
+          </article>
+
+          <article class="prompt-card">
+            <span class="prompt-category">CRIATIVIDADE</span>
+            <h3>Gerador de ideias</h3>
+            <p class="prompt-text">Crie cinco ideias originais sobre [tema]. Para cada ideia, apresente um título, uma breve explicação e uma sugestão de como colocar em prática.</p>
+            <button class="copy-btn" data-copy="Crie cinco ideias originais sobre [tema]. Para cada ideia, apresente um título, uma breve explicação e uma sugestão de como colocar em prática.">Copiar prompt <span>⧉</span></button>
+          </article>
+
+          <article class="prompt-card">
+            <span class="prompt-category">PESQUISA</span>
+            <h3>Explorador de assuntos</h3>
+            <p class="prompt-text">Apresente uma explicação organizada sobre [tema]. Separe os principais conceitos, exemplos, aplicações e possíveis limitações. Indique quais informações precisam ser verificadas em fontes confiáveis.</p>
+            <button class="copy-btn" data-copy="Apresente uma explicação organizada sobre [tema]. Separe os principais conceitos, exemplos, aplicações e possíveis limitações. Indique quais informações precisam ser verificadas em fontes confiáveis.">Copiar prompt <span>⧉</span></button>
+          </article>
+
+          <article class="prompt-card">
+            <span class="prompt-category">TECNOLOGIA</span>
+            <h3>Entenda um conceito</h3>
+            <p class="prompt-text">Explique o que é [conceito tecnológico], como funciona, onde é utilizado e quais são suas vantagens e limitações. Use uma comparação com algo do cotidiano.</p>
+            <button class="copy-btn" data-copy="Explique o que é [conceito tecnológico], como funciona, onde é utilizado e quais são suas vantagens e limitações. Use uma comparação com algo do cotidiano.">Copiar prompt <span>⧉</span></button>
+          </article>
+
+          <article class="prompt-card">
+            <span class="prompt-category">ORGANIZAÇÃO</span>
+            <h3>Organizador de estudos</h3>
+            <p class="prompt-text">Monte um plano de estudos de [matéria] para [período]. Divida os assuntos em etapas, inclua pausas e reserve momentos para revisar o conteúdo.</p>
+            <button class="copy-btn" data-copy="Monte um plano de estudos de [matéria] para [período]. Divida os assuntos em etapas, inclua pausas e reserve momentos para revisar o conteúdo.">Copiar prompt <span>⧉</span></button>
+          </article>
+
+          <article class="prompt-card">
+            <span class="prompt-category">ESCRITA</span>
+            <h3>Melhore um texto</h3>
+            <p class="prompt-text">Revise o texto abaixo, corrigindo erros de português e melhorando a clareza. Preserve minhas ideias e explique as principais alterações realizadas: [cole seu texto].</p>
+            <button class="copy-btn" data-copy="Revise o texto abaixo, corrigindo erros de português e melhorando a clareza. Preserve minhas ideias e explique as principais alterações realizadas: [cole seu texto].">Copiar prompt <span>⧉</span></button>
+          </article>
+        </div>
+
+        <div class="prompt-tip">
+          <span class="tip-icon">!</span>
+          <p><strong>Dica:</strong> não coloque senhas, endereços, dados pessoais ou informações confidenciais em ferramentas de IA. Sempre confira informações importantes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section facts-section" id="curiosidades">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="section-tag">VOCÊ SABIA?</span>
+            <h2>Curiosidades sobre <span>IA</span></h2>
+            <p>Alguns fatos para entender melhor o impacto dessa tecnologia.</p>
+          </div>
+          <span class="section-number">04 / DESCOBERTAS</span>
+        </div>
+
+        <div class="facts-grid">
+          <article class="fact-card">
+            <span>01</span>
+            <h3>A IA não nasceu ontem</h3>
+            <p>A pesquisa moderna em inteligência artificial ganhou força na década de 1950.</p>
+          </article>
+          <article class="fact-card">
+            <span>02</span>
+            <h3>Ela aprende com dados</h3>
+            <p>Muitos sistemas identificam padrões a partir de grandes conjuntos de exemplos.</p>
+          </article>
+          <article class="fact-card">
+            <span>03</span>
+            <h3>Está no seu cotidiano</h3>
+            <p>Recomendações de conteúdo e filtros de spam são exemplos de aplicações de IA.</p>
+          </article>
+          <article class="fact-card">
+            <span>04</span>
+            <h3>Não sabe tudo</h3>
+            <p>Uma ferramenta de IA pode produzir respostas incorretas ou inventar informações.</p>
+          </article>
+          <article class="fact-card">
+            <span>05</span>
+            <h3>Existem vários tipos</h3>
+            <p>Aprendizado de máquina, visão computacional e linguagem natural são áreas diferentes.</p>
+          </article>
+          <article class="fact-card">
+            <span>06</span>
+            <h3>Também cria conteúdos</h3>
+            <p>Modelos generativos podem produzir textos, imagens, sons e outros conteúdos.</p>
+          </article>
+          <article class="fact-card">
+            <span>07</span>
+            <h3>Precisa de responsabilidade</h3>
+            <p>Privacidade, transparência e possíveis preconceitos são questões importantes no uso da IA.</p>
+          </article>
+          <article class="fact-card">
+            <span>08</span>
+            <h3>Humanos continuam essenciais</h3>
+            <p>Pessoas precisam avaliar resultados, tomar decisões e considerar consequências.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section quiz-section" id="quiz">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="section-tag">TESTE SEU CONHECIMENTO</span>
+            <h2>Desafio do <span>conhecimento</span></h2>
+            <p>Responda às dez questões e descubra quanto aprendeu.</p>
+          </div>
+          <span class="section-number">05 / QUIZ</span>
+        </div>
+
+        <div class="quiz-box" id="quizBox">
+          <div class="quiz-top">
+            <span id="questionCounter">QUESTÃO 01 DE 10</span>
+            <span id="scoreLabel">PONTOS: 0</span>
+          </div>
+          <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+          <div id="quizContent">
+            <h3 id="questionText">Carregando pergunta...</h3>
+            <div class="answers" id="answers"></div>
+            <div class="quiz-bottom">
+              <span id="feedback" aria-live="polite">Escolha uma alternativa.</span>
+              <button class="btn btn-primary" id="nextQuestion" disabled>Próxima questão →</button>
+            </div>
+          </div>
+
+          <div class="quiz-result hidden" id="quizResult">
+            <div class="result-icon">★</div>
+            <span class="section-tag">RESULTADO FINAL</span>
+            <h3 id="resultTitle">Desafio concluído!</h3>
+            <p id="resultText"></p>
+            <div class="result-score" id="finalScore">0/10</div>
+            <button class="btn btn-primary" id="restartQuiz">Refazer quiz ↻</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="sobre">
+      <div class="container about-grid">
+        <div>
+          <span class="section-tag">NOSSO PROJETO</span>
+          <h2>Conhecimento que aproxima pessoas do <span>futuro.</span></h2>
+        </div>
+        <div class="about-content">
+          <p>
+            O IA na Prática é um projeto educativo criado para apresentar a inteligência
+            artificial de maneira acessível, informativa e responsável.
+          </p>
+          <p>
+            Nosso objetivo é mostrar conceitos, ferramentas, exemplos e possibilidades
+            dessa tecnologia, incentivando a curiosidade e o pensamento crítico.
+          </p>
+          <div class="about-values">
+            <div><strong>01</strong><span>Aprender</span></div>
+            <div><strong>02</strong><span>Explorar</span></div>
+            <div><strong>03</strong><span>Questionar</span></div>
+            <div><strong>04</strong><span>Compartilhar</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <a href="#inicio" class="logo">
+        <span class="logo-mark">IA</span>
+        <span>IA <strong>NA PRÁTICA</strong></span>
+      </a>
+      <p>Educação, tecnologia e pensamento crítico.</p>
+      <span class="copyright">© 2026 IA na Prática. Projeto educativo.</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Prompt copiado!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
