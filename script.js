@@ -2,27 +2,30 @@
 document.addEventListener("DOMContentLoaded", function () {
 
   // =================================
-  // ASSISTENTE IA NA PRÁTICA
+  // ASSISTENTE EDUCATIVA DEMONSTRATIVA
   // =================================
 
   const chatForm = document.getElementById("chatForm");
   const chatInput = document.getElementById("chatInput");
   const chatMessages = document.getElementById("chatMessages");
 
+  function normalizeText(text) {
+    return text
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
   function addMessage(text, type) {
     const message = document.createElement("div");
     message.className = "message " + type;
     message.textContent = text;
-
     chatMessages.appendChild(message);
     chatMessages.scrollTop = chatMessages.scrollHeight;
   }
 
   function getAnswer(question) {
-    const q = question
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "");
+    const q = normalizeText(question);
 
     if (q.includes("machine learning")) {
       return "Machine Learning, ou aprendizado de máquina, é uma área da IA que permite aos computadores identificar padrões e aprender a partir de dados e exemplos.";
@@ -52,7 +55,7 @@ document.addEventListener("DOMContentLoaded", function () {
       return "Visão Computacional é uma área da IA que permite aos computadores analisar imagens e vídeos, reconhecer objetos e identificar padrões visuais.";
     }
 
-    if (q.includes("npl") || q.includes("linguagem natural")) {
+    if (q.includes("nlp") || q.includes("linguagem natural")) {
       return "Processamento de Linguagem Natural, também conhecido como NLP, permite que computadores trabalhem com textos e linguagem humana.";
     }
 
@@ -72,11 +75,21 @@ document.addEventListener("DOMContentLoaded", function () {
       return "A inteligência artificial funciona por meio de sistemas computacionais que utilizam dados, algoritmos e diferentes técnicas para realizar tarefas e identificar padrões.";
     }
 
-    if (q.includes("o que e ia") || q.includes("inteligencia artificial")) {
+    if (
+      q.includes("o que e ia") ||
+      q.includes("o que e inteligencia artificial") ||
+      q.includes("inteligencia artificial")
+    ) {
       return "Inteligência Artificial é uma área da tecnologia que desenvolve sistemas capazes de realizar tarefas como interpretar textos, reconhecer imagens e identificar padrões.";
     }
 
-    if (q.includes("ola") || q.includes("oi") || q.includes("bom dia") || q.includes("boa tarde") || q.includes("boa noite")) {
+    if (
+      q.includes("ola") ||
+      q === "oi" ||
+      q.includes("bom dia") ||
+      q.includes("boa tarde") ||
+      q.includes("boa noite")
+    ) {
       return "Olá! Seja bem-vindo ao IA na Prática! Sou uma assistente educativa demonstrativa. Pode perguntar sobre inteligência artificial e tecnologia!";
     }
 
@@ -96,18 +109,17 @@ document.addEventListener("DOMContentLoaded", function () {
       event.preventDefault();
 
       const question = chatInput.value.trim();
-
       if (!question) return;
 
       addMessage(question, "user");
 
       const answer = getAnswer(question);
-
-      setTimeout(function() {
-        addMessage(answer, "bot");
-      }, 350);
-
       chatInput.value = "";
+
+      window.setTimeout(function() {
+        addMessage(answer, "bot");
+      }, 300);
+
       chatInput.focus();
     });
   }
@@ -212,7 +224,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     item.options.forEach(function(option, index) {
       const button = document.createElement("button");
-
       button.type = "button";
       button.textContent = option;
 
@@ -220,7 +231,6 @@ document.addEventListener("DOMContentLoaded", function () {
         if (answered) return;
 
         answered = true;
-
         const correct = index === item.answer;
 
         if (correct) {
@@ -232,19 +242,18 @@ document.addEventListener("DOMContentLoaded", function () {
           quizResult.style.color = "#ff8585";
         }
 
-        Array.from(optionsContainer.children).forEach(function(btn, i) {
-          btn.disabled = true;
+        Array.from(optionsContainer.children).forEach(function(optionButton, i) {
+          optionButton.disabled = true;
 
           if (i === item.answer) {
-            btn.style.borderColor = "#55d99a";
-            btn.style.background = "rgba(85, 217, 154, 0.12)";
+            optionButton.style.borderColor = "#55d99a";
+            optionButton.style.background = "rgba(85, 217, 154, 0.12)";
           } else if (i === index) {
-            btn.style.borderColor = "#ff8585";
+            optionButton.style.borderColor = "#ff8585";
           }
         });
 
         nextButton.hidden = false;
-
         nextButton.textContent =
           currentQuestion === questions.length - 1
             ? "Ver resultado"
@@ -272,7 +281,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const percentage = score * 10;
 
     quizResult.style.color = "#36d5ed";
-
     quizResult.textContent =
       percentage + "% de aproveitamento. " +
       (
@@ -302,7 +310,6 @@ document.addEventListener("DOMContentLoaded", function () {
     nextButton
   ) {
     nextButton.addEventListener("click", function() {
-
       if (finished) {
         currentQuestion = 0;
         score = 0;
@@ -316,7 +323,6 @@ document.addEventListener("DOMContentLoaded", function () {
       } else {
         finishQuiz();
       }
-
     });
 
     showQuestion();
