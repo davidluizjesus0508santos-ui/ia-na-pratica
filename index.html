@@ -4,229 +4,276 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="IA na Prática: descubra como funciona a inteligência artificial e como ela transforma o mundo.">
+  <meta name="description" content="IA na Prática: aprenda sobre inteligência artificial, conheça ferramentas e explore seus impactos no mundo.">
   <title>IA na Prática | Explore o Futuro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-
 <header class="header">
   <div class="container navbar">
     <a href="#inicio" class="logo"><span>IA</span> NA PRÁTICA</a>
-
-    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
-
-    <nav id="nav">
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav id="nav" aria-label="Navegação principal">
       <a href="#inicio">Início</a>
       <a href="#aprenda">Aprenda</a>
       <a href="#ferramentas">Ferramentas</a>
       <a href="#laboratorio">Laboratório</a>
       <a href="#curiosidades">Curiosidades</a>
+      <a href="#glossario">Glossário</a>
       <a href="#quiz">Quiz</a>
-      <a href="#sobre">Sobre</a>
     </nav>
   </div>
 </header>
 
 <main>
-
 <section class="hero" id="inicio">
   <div class="container hero-content">
     <span class="tag">TECNOLOGIA • CONHECIMENTO • FUTURO</span>
     <h1>O futuro já começou.<br><span>Entenda a Inteligência Artificial.</span></h1>
-    <p>Explore conceitos, descubra ferramentas e conheça as tecnologias que estão transformando o mundo.</p>
+    <p>Explore conceitos, descubra ferramentas e entenda como a inteligência artificial está transformando a sociedade.</p>
     <div class="hero-buttons">
       <a href="#aprenda" class="btn primary">Começar a explorar</a>
       <a href="#quiz" class="btn secondary">Testar conhecimentos</a>
     </div>
     <div class="hero-stats">
-      <div><strong>20+</strong><span>Temas educativos</span></div>
-      <div><strong>8</strong><span>Ferramentas</span></div>
+      <div><strong>14</strong><span>Áreas de conhecimento</span></div>
+      <div><strong>8+</strong><span>Ferramentas apresentadas</span></div>
       <div><strong>10</strong><span>Perguntas no quiz</span></div>
     </div>
   </div>
+  <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
 </section>
 
 <section class="section" id="aprenda">
   <div class="container">
-    <div class="section-heading">
-      <span class="tag">01 • CONHECIMENTO</span>
-      <h2>Explore o universo da IA</h2>
-      <p>Conheça conceitos e aplicações da inteligência artificial em diferentes áreas.</p>
-    </div>
-
+    <div class="section-heading"><span class="tag">01 • CONHECIMENTO</span><h2>Explore o universo da IA</h2><p>Conheça conceitos fundamentais e aplicações da inteligência artificial em diferentes áreas.</p></div>
     <div class="cards">
-
-      <article class="info-card"><span class="number">01</span><h3>Machine Learning</h3><p>Aprendizado de máquina. Permite que computadores identifiquem padrões a partir de dados e exemplos.</p><small>Exemplo: recomendações de vídeos.</small></article>
-
-      <article class="info-card"><span class="number">02</span><h3>Deep Learning</h3><p>Aprendizado profundo que utiliza redes neurais artificiais para identificar padrões complexos.</p><small>Exemplo: reconhecimento de imagens.</small></article>
-
-      <article class="info-card"><span class="number">03</span><h3>Visão Computacional</h3><p>Tecnologia que permite aos computadores analisar e interpretar imagens e vídeos.</p><small>Exemplo: identificação de objetos.</small></article>
-
-      <article class="info-card"><span class="number">04</span><h3>Processamento de Linguagem Natural</h3><p>Área que permite aos computadores trabalhar com a linguagem humana.</p><small>Exemplo: tradução automática.</small></article>
-
-      <article class="info-card"><span class="number">05</span><h3>IA Generativa</h3><p>Modelos capazes de produzir conteúdos novos com base em instruções e exemplos.</p><small>Exemplo: criação de textos e imagens.</small></article>
-
-      <article class="info-card"><span class="number">06</span><h3>Robótica</h3><p>Integra sistemas inteligentes a máquinas que executam tarefas no mundo físico.</p><small>Exemplo: robôs industriais.</small></article>
-
-      <article class="info-card"><span class="number">07</span><h3>Veículos Autônomos</h3><p>Utilizam sensores e sistemas computacionais para interpretar o ambiente e auxiliar na direção.</p><small>Exemplo: carros autônomos.</small></article>
-
-      <article class="info-card"><span class="number">08</span><h3>Medicina</h3><p>Ajuda profissionais a analisar exames, organizar informações e pesquisar tratamentos.</p><small>Exemplo: análise de imagens médicas.</small></article>
-
-      <article class="info-card"><span class="number">09</span><h3>Jogos Digitais</h3><p>Personagens e sistemas podem reagir às ações dos jogadores.</p><small>Exemplo: comportamento de personagens.</small></article>
-
-      <article class="info-card"><span class="number">10</span><h3>Reconhecimento de Voz</h3><p>Converte fala em texto e identifica comandos falados.</p><small>Exemplo: assistentes de voz.</small></article>
-
-      <article class="info-card"><span class="number">11</span><h3>Segurança Digital</h3><p>Ajuda a identificar comportamentos suspeitos e possíveis ameaças digitais.</p><small>Exemplo: detecção de fraudes.</small></article>
-
-      <article class="info-card"><span class="number">12</span><h3>Meio Ambiente</h3><p>Analisa dados ambientais e auxilia no acompanhamento de mudanças na natureza.</p><small>Exemplo: monitoramento de florestas.</small></article>
-
-      <article class="info-card"><span class="number">13</span><h3>Educação</h3><p>Ajuda a organizar estudos, explicar conceitos e criar materiais educativos.</p><small>Exemplo: atividades personalizadas.</small></article>
-
-      <article class="info-card"><span class="number">14</span><h3>Esportes</h3><p>Analisa dados de partidas, movimentos e desempenho esportivo.</p><small>Exemplo: análise de jogos de futebol.</small></article>
-
-      <article class="info-card"><span class="number">15</span><h3>Agricultura</h3><p>Ajuda a acompanhar plantações, identificar problemas e analisar o solo.</p><small>Exemplo: agricultura de precisão.</small></article>
-
-      <article class="info-card"><span class="number">16</span><h3>Indústria</h3><p>Auxilia no controle de qualidade e na manutenção de equipamentos.</p><small>Exemplo: identificação de defeitos.</small></article>
-
-      <article class="info-card"><span class="number">17</span><h3>Previsão do Tempo</h3><p>Modelos computacionais analisam grandes quantidades de dados meteorológicos.</p><small>Exemplo: previsão de chuvas.</small></article>
-
-      <article class="info-card"><span class="number">18</span><h3>Arte e Design</h3><p>Ferramentas generativas auxiliam na criação e exploração de ideias visuais.</p><small>Exemplo: criação de ilustrações.</small></article>
-
-      <article class="info-card"><span class="number">19</span><h3>Finanças</h3><p>Analisa padrões e ajuda a identificar operações incomuns.</p><small>Exemplo: prevenção de fraudes.</small></article>
-
-      <article class="info-card"><span class="number">20</span><h3>Geografia</h3><p>Analisa imagens de satélite, mapas e dados sobre o território.</p><small>Exemplo: acompanhamento do crescimento urbano.</small></article>
-
+      <article class="info-card"><span class="number">01</span><h3>Machine Learning</h3><p>Aprendizado de máquina: sistemas identificam padrões a partir de dados e exemplos.</p><small>Exemplo: recomendações de vídeos.</small></article>
+      <article class="info-card"><span class="number">02</span><h3>Deep Learning</h3><p>Aprendizado profundo que utiliza redes neurais artificiais para reconhecer padrões complexos.</p><small>Exemplo: reconhecimento de imagens.</small></article>
+      <article class="info-card"><span class="number">03</span><h3>Visão Computacional</h3><p>Área que permite aos computadores analisar e interpretar imagens e vídeos.</p><small>Exemplo: identificação de objetos.</small></article>
+      <article class="info-card"><span class="number">04</span><h3>Linguagem Natural</h3><p>Tecnologias que permitem aos computadores trabalhar com textos e linguagem humana.</p><small>Exemplo: tradução automática.</small></article>
+      <article class="info-card"><span class="number">05</span><h3>IA Generativa</h3><p>Modelos capazes de produzir conteúdos, como textos, imagens, áudio e outros materiais.</p><small>Exemplo: criação de ilustrações.</small></article>
+      <article class="info-card"><span class="number">06</span><h3>Robótica</h3><p>Integra sistemas computacionais a máquinas que executam tarefas no mundo físico.</p><small>Exemplo: robôs industriais.</small></article>
+      <article class="info-card"><span class="number">07</span><h3>Algoritmos</h3><p>Sequências organizadas de instruções usadas para resolver problemas ou realizar tarefas.</p><small>Exemplo: ordenar resultados.</small></article>
+      <article class="info-card"><span class="number">08</span><h3>Redes Neurais</h3><p>Modelos computacionais inspirados, de forma simplificada, em conexões entre neurônios.</p><small>Exemplo: classificação de imagens.</small></article>
+      <article class="info-card"><span class="number">09</span><h3>Reconhecimento de Voz</h3><p>Converte fala em texto e permite que sistemas reconheçam comandos falados.</p><small>Exemplo: ditado por voz.</small></article>
+      <article class="info-card"><span class="number">10</span><h3>Dados</h3><p>Informações usadas para treinar, avaliar e orientar o funcionamento de muitos sistemas.</p><small>Exemplo: dados meteorológicos.</small></article>
+      <article class="info-card"><span class="number">11</span><h3>Automação</h3><p>Uso de tecnologias para executar tarefas com menos intervenção manual.</p><small>Exemplo: organização de documentos.</small></article>
+      <article class="info-card"><span class="number">12</span><h3>IA na Medicina</h3><p>Ajuda profissionais a analisar exames e organizar informações de saúde.</p><small>Exemplo: análise de imagens médicas.</small></article>
+      <article class="info-card"><span class="number">13</span><h3>IA nos Esportes</h3><p>Analisa dados de partidas, movimentos e desempenho de atletas.</p><small>Exemplo: estatísticas de futebol.</small></article>
+      <article class="info-card"><span class="number">14</span><h3>IA na Geografia</h3><p>Analisa mapas, imagens de satélite e mudanças no território.</p><small>Exemplo: monitoramento urbano.</small></article>
     </div>
   </div>
 </section>
 
 <section class="section alternate" id="ferramentas">
   <div class="container">
-    <div class="section-heading">
-      <span class="tag">02 • TECNOLOGIA</span>
-      <h2>Conheça ferramentas de IA</h2>
-      <p>Algumas plataformas que demonstram diferentes possibilidades da inteligência artificial.</p>
-    </div>
-
+    <div class="section-heading"><span class="tag">02 • TECNOLOGIA</span><h2>Conheça ferramentas de IA</h2><p>Exemplos de plataformas que demonstram diferentes possibilidades da inteligência artificial. Consulte as regras de idade e privacidade de cada serviço.</p></div>
     <div class="tool-grid">
-      <article class="tool-card"><h3>ChatGPT</h3><p>Auxilia em explicações, ideias, textos e estudos.</p><a href="https://chatgpt.com/" target="_blank" rel="noopener">Conhecer ferramenta ↗</a></article>
-      <article class="tool-card"><h3>Gemini</h3><p>Ferramenta de IA do Google para diferentes tarefas.</p><a href="https://gemini.google.com/" target="_blank" rel="noopener">Conhecer ferramenta ↗</a></article>
-      <article class="tool-card"><h3>Microsoft Copilot</h3><p>Assistente de IA integrado ao ecossistema Microsoft.</p><a href="https://copilot.microsoft.com/" target="_blank" rel="noopener">Conhecer ferramenta ↗</a></article>
-      <article class="tool-card"><h3>Canva</h3><p>Plataforma de design com recursos de inteligência artificial.</p><a href="https://www.canva.com/" target="_blank" rel="noopener">Conhecer ferramenta ↗</a></article>
-      <article class="tool-card"><h3>Adobe Firefly</h3><p>Ferramentas generativas voltadas à criação visual.</p><a href="https://firefly.adobe.com/" target="_blank" rel="noopener">Conhecer ferramenta ↗</a></article>
-      <article class="tool-card"><h3>Perplexity</h3><p>Ferramenta de pesquisa que apresenta respostas com fontes.</p><a href="https://www.perplexity.ai/" target="_blank" rel="noopener">Conhecer ferramenta ↗</a></article>
-      <article class="tool-card"><h3>Teachable Machine</h3><p>Permite experimentar modelos de aprendizado de máquina.</p><a href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noopener">Conhecer ferramenta ↗</a></article>
-      <article class="tool-card"><h3>Google Translate</h3><p>Utiliza tecnologias computacionais para traduzir idiomas.</p><a href="https://translate.google.com/" target="_blank" rel="noopener">Conhecer ferramenta ↗</a></article>
+      <article class="tool-card"><span class="tool-label">TEXTO E ESTUDO</span><h3>ChatGPT</h3><p>Auxilia em explicações, ideias, organização de estudos e produção de textos.</p><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Conhecer ferramenta ↗</a></article>
+      <article class="tool-card"><span class="tool-label">GOOGLE</span><h3>Gemini</h3><p>Ferramenta do Google que pode ajudar em pesquisas, explicações e tarefas criativas.</p><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Conhecer ferramenta ↗</a></article>
+      <article class="tool-card"><span class="tool-label">PRODUTIVIDADE</span><h3>Microsoft Copilot</h3><p>Assistente de IA integrado a serviços e ferramentas da Microsoft.</p><a href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer">Conhecer ferramenta ↗</a></article>
+      <article class="tool-card"><span class="tool-label">DESIGN</span><h3>Canva</h3><p>Plataforma de design com recursos que ajudam a criar apresentações e materiais visuais.</p><a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">Conhecer ferramenta ↗</a></article>
+      <article class="tool-card"><span class="tool-label">IMAGENS</span><h3>Adobe Firefly</h3><p>Conjunto de recursos generativos voltados à criação e edição de conteúdos visuais.</p><a href="https://firefly.adobe.com/" target="_blank" rel="noopener noreferrer">Conhecer ferramenta ↗</a></article>
+      <article class="tool-card"><span class="tool-label">PESQUISA</span><h3>Perplexity</h3><p>Ferramenta de pesquisa que apresenta respostas acompanhadas de referências.</p><a href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">Conhecer ferramenta ↗</a></article>
+      <article class="tool-card"><span class="tool-label">EXPERIMENTO</span><h3>Teachable Machine</h3><p>Permite experimentar conceitos de aprendizado de máquina de forma visual.</p><a href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noopener noreferrer">Conhecer ferramenta ↗</a></article>
+      <article class="tool-card"><span class="tool-label">IDIOMAS</span><h3>Google Tradutor</h3><p>Traduz textos e conversas entre diferentes idiomas usando tecnologias computacionais.</p><a href="https://translate.google.com/" target="_blank" rel="noopener noreferrer">Conhecer ferramenta ↗</a></article>
     </div>
   </div>
 </section>
 
 <section class="section" id="laboratorio">
   <div class="container">
-    <div class="section-heading">
-      <span class="tag">03 • MÃO NA MASSA</span>
-      <h2>Laboratório de prompts</h2>
-      <p>Um prompt é uma instrução enviada a uma ferramenta de inteligência artificial.</p>
-    </div>
-
+    <div class="section-heading"><span class="tag">03 • MÃO NA MASSA</span><h2>Laboratório de prompts</h2><p>Um prompt é uma instrução enviada a uma ferramenta de IA. Veja exemplos e copie para estudar como uma boa instrução é construída.</p></div>
     <div class="lab-box">
       <div class="lab-top"><span>EXEMPLOS DE PROMPTS</span><span class="status">● PRONTO PARA COPIAR</span></div>
-
-      <div class="prompt-item"><div><h3>Estudos</h3><p>Explique a Revolução Industrial de maneira simples, com exemplos e um resumo final.</p></div><button class="copy-btn" data-prompt="Explique a Revolução Industrial de maneira simples, com exemplos e um resumo final.">Copiar</button></div>
-
-      <div class="prompt-item"><div><h3>Ciências</h3><p>Explique como funciona o sistema solar para um estudante do ensino fundamental.</p></div><button class="copy-btn" data-prompt="Explique como funciona o sistema solar para um estudante do ensino fundamental.">Copiar</button></div>
-
-      <div class="prompt-item"><div><h3>Geografia</h3><p>Explique a diferença entre clima e tempo atmosférico e apresente exemplos.</p></div><button class="copy-btn" data-prompt="Explique a diferença entre clima e tempo atmosférico e apresente exemplos.">Copiar</button></div>
-
-      <div class="prompt-item"><div><h3>Criatividade</h3><p>Crie cinco ideias criativas para uma campanha de preservação ambiental na escola.</p></div><button class="copy-btn" data-prompt="Crie cinco ideias criativas para uma campanha de preservação ambiental na escola.">Copiar</button></div>
-
-      <div class="prompt-item"><div><h3>Organização</h3><p>Monte um cronograma de estudos semanal com pausas e revisão de conteúdos.</p></div><button class="copy-btn" data-prompt="Monte um cronograma de estudos semanal com pausas e revisão de conteúdos.">Copiar</button></div>
-
-      <div class="prompt-item"><div><h3>Idiomas</h3><p>Crie cinco frases simples em inglês, com tradução e explicação do vocabulário.</p></div><button class="copy-btn" data-prompt="Crie cinco frases simples em inglês, com tradução e explicação do vocabulário.">Copiar</button></div>
+      <div class="prompt-item"><div><h3>Estudos</h3><p>Explique a Revolução Industrial de maneira simples, com exemplos e um resumo final.</p></div><button class="copy-btn" data-prompt="Explique a Revolução Industrial de maneira simples, com exemplos e um resumo final.">Copiar prompt</button></div>
+      <div class="prompt-item"><div><h3>Ciências</h3><p>Explique como funciona o sistema solar para um estudante do ensino fundamental.</p></div><button class="copy-btn" data-prompt="Explique como funciona o sistema solar para um estudante do ensino fundamental.">Copiar prompt</button></div>
+      <div class="prompt-item"><div><h3>Geografia</h3><p>Explique a diferença entre clima e tempo atmosférico e apresente exemplos.</p></div><button class="copy-btn" data-prompt="Explique a diferença entre clima e tempo atmosférico e apresente exemplos.">Copiar prompt</button></div>
+      <div class="prompt-item"><div><h3>Criatividade</h3><p>Crie cinco ideias para uma campanha escolar de preservação ambiental.</p></div><button class="copy-btn" data-prompt="Crie cinco ideias para uma campanha escolar de preservação ambiental.">Copiar prompt</button></div>
+      <div class="prompt-item"><div><h3>Organização</h3><p>Monte um cronograma de estudos semanal com pausas e momentos de revisão.</p></div><button class="copy-btn" data-prompt="Monte um cronograma de estudos semanal com pausas e momentos de revisão.">Copiar prompt</button></div>
+      <div class="prompt-item"><div><h3>Idiomas</h3><p>Crie cinco frases simples em inglês, com tradução e explicação do vocabulário.</p></div><button class="copy-btn" data-prompt="Crie cinco frases simples em inglês, com tradução e explicação do vocabulário.">Copiar prompt</button></div>
     </div>
-
-    <div class="tip-box"><strong>Dica importante:</strong> quanto mais clara e específica for a instrução, maiores são as chances de receber uma resposta útil. Mesmo assim, confira as informações recebidas.</div>
+    <div class="tip-box"><strong>Dica:</strong> um bom prompt informa o objetivo, o contexto e o formato desejado. Mesmo assim, confira as respostas: ferramentas de IA podem cometer erros.</div>
   </div>
 </section>
 
 <section class="section alternate" id="curiosidades">
   <div class="container">
-    <div class="section-heading">
-      <span class="tag">04 • VOCÊ SABIA?</span>
-      <h2>Curiosidades sobre IA</h2>
-      <p>Descubra alguns fatos interessantes sobre essa tecnologia.</p>
-    </div>
-
+    <div class="section-heading"><span class="tag">04 • VOCÊ SABIA?</span><h2>Curiosidades sobre IA</h2><p>Alguns fatos para entender melhor essa tecnologia.</p></div>
     <div class="facts-grid">
-      <article class="fact-card"><span>01</span><h3>A IA não é nova</h3><p>O campo da inteligência artificial começou a se desenvolver como área de pesquisa na década de 1950.</p></article>
-      <article class="fact-card"><span>02</span><h3>Ela pode criar imagens</h3><p>Modelos generativos conseguem produzir imagens a partir de descrições em texto.</p></article>
-      <article class="fact-card"><span>03</span><h3>Está nos celulares</h3><p>Recursos de fotografia, reconhecimento de voz e sugestões podem utilizar IA.</p></article>
-      <article class="fact-card"><span>04</span><h3>Aprende com exemplos</h3><p>Muitos sistemas identificam padrões usando grandes conjuntos de dados.</p></article>
-      <article class="fact-card"><span>05</span><h3>Ajuda na ciência</h3><p>Pesquisadores utilizam IA para analisar dados e acelerar algumas etapas de estudos científicos.</p></article>
-      <article class="fact-card"><span>06</span><h3>Não é infalível</h3><p>Uma IA pode produzir informações incorretas. Por isso, a verificação humana é importante.</p></article>
-      <article class="fact-card"><span>07</span><h3>Também está nos mapas</h3><p>Sistemas inteligentes podem ajudar a interpretar imagens de satélite e informações geográficas.</p></article>
-      <article class="fact-card"><span>08</span><h3>Depende de pessoas</h3><p>Seres humanos desenvolvem, treinam, avaliam e definem como os sistemas serão utilizados.</p></article>
+      <article class="fact-card"><span>01</span><h3>A IA não é nova</h3><p>A inteligência artificial se consolidou como campo de pesquisa na década de 1950.</p></article>
+      <article class="fact-card"><span>02</span><h3>Pode criar imagens</h3><p>Modelos generativos podem produzir imagens a partir de descrições escritas.</p></article>
+      <article class="fact-card"><span>03</span><h3>Está nos celulares</h3><p>Recursos de fotografia, voz e sugestões podem usar técnicas de IA.</p></article>
+      <article class="fact-card"><span>04</span><h3>Identifica padrões</h3><p>Muitos sistemas aprendem relações presentes em grandes conjuntos de dados.</p></article>
+      <article class="fact-card"><span>05</span><h3>Ajuda na ciência</h3><p>Pesquisadores usam IA para analisar dados e apoiar investigações científicas.</p></article>
+      <article class="fact-card"><span>06</span><h3>Não é infalível</h3><p>Uma IA pode apresentar informações incorretas com aparência de certeza.</p></article>
+      <article class="fact-card"><span>07</span><h3>Também está nos mapas</h3><p>Sistemas podem analisar imagens de satélite e mudanças nas cidades.</p></article>
+      <article class="fact-card"><span>08</span><h3>É desenvolvida por pessoas</h3><p>Seres humanos projetam, treinam, avaliam e definem usos para esses sistemas.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="glossario">
+  <div class="container">
+    <div class="section-heading"><span class="tag">05 • DICIONÁRIO DIGITAL</span><h2>Glossário tecnológico</h2><p>Termos importantes da inteligência artificial explicados de forma direta.</p></div>
+    <div class="glossary-grid">
+      <article class="glossary-card"><h3>Algoritmo</h3><p>Conjunto organizado de passos ou instruções para realizar uma tarefa.</p></article>
+      <article class="glossary-card"><h3>Banco de dados</h3><p>Conjunto organizado de informações que podem ser consultadas e atualizadas.</p></article>
+      <article class="glossary-card"><h3>Chatbot</h3><p>Programa que conversa com pessoas por mensagens ou voz.</p></article>
+      <article class="glossary-card"><h3>Dados de treinamento</h3><p>Exemplos usados durante o processo de treinamento de um modelo.</p></article>
+      <article class="glossary-card"><h3>Modelo</h3><p>Sistema computacional treinado para reconhecer padrões ou produzir resultados.</p></article>
+      <article class="glossary-card"><h3>Prompt</h3><p>Instrução ou pergunta enviada a uma ferramenta de inteligência artificial.</p></article>
+      <article class="glossary-card"><h3>Viés</h3><p>Distorção que pode influenciar resultados e prejudicar determinados grupos ou situações.</p></article>
+      <article class="glossary-card"><h3>Alucinação</h3><p>Quando uma IA generativa produz uma informação falsa ou inventada como se fosse verdadeira.</p></article>
+      <article class="glossary-card"><h3>Automação</h3><p>Uso de tecnologia para executar tarefas com pouca intervenção humana.</p></article>
+      <article class="glossary-card"><h3>Rede neural</h3><p>Tipo de modelo computacional formado por unidades conectadas que processam informações.</p></article>
+      <article class="glossary-card"><h3>Treinamento</h3><p>Processo em que um modelo ajusta seus parâmetros usando exemplos e dados.</p></article>
+      <article class="glossary-card"><h3>IA generativa</h3><p>Tipo de IA capaz de gerar novos conteúdos, como textos, imagens e áudio.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section alternate" id="cotidiano">
+  <div class="container">
+    <div class="section-heading"><span class="tag">06 • NO DIA A DIA</span><h2>IA no cotidiano</h2><p>A inteligência artificial aparece em atividades comuns, muitas vezes sem chamar atenção.</p></div>
+    <div class="cards">
+      <article class="info-card"><span class="number">01</span><h3>Educação</h3><p>Pode ajudar a explicar assuntos, adaptar exercícios e organizar materiais de estudo.</p></article>
+      <article class="info-card"><span class="number">02</span><h3>Saúde</h3><p>Auxilia profissionais na análise de exames e na organização de informações clínicas.</p></article>
+      <article class="info-card"><span class="number">03</span><h3>Transporte</h3><p>Ajuda a estimar rotas, prever trânsito e organizar sistemas de mobilidade.</p></article>
+      <article class="info-card"><span class="number">04</span><h3>Entretenimento</h3><p>Plataformas podem recomendar músicas, vídeos e conteúdos com base em padrões de uso.</p></article>
+      <article class="info-card"><span class="number">05</span><h3>Esportes</h3><p>Dados e vídeos podem ser analisados para estudar partidas e desempenho.</p></article>
+      <article class="info-card"><span class="number">06</span><h3>Comércio</h3><p>Sistemas podem ajudar a organizar estoques, identificar tendências e detectar fraudes.</p></article>
+      <article class="info-card"><span class="number">07</span><h3>Acessibilidade</h3><p>Reconhecimento de voz, legendas automáticas e descrição de imagens podem ampliar o acesso.</p></article>
+      <article class="info-card"><span class="number">08</span><h3>Meio ambiente</h3><p>Modelos podem apoiar o monitoramento de florestas, queimadas e mudanças climáticas.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="mitos">
+  <div class="container">
+    <div class="section-heading"><span class="tag">07 • DESCUBRA</span><h2>Mitos e verdades</h2><p>Nem tudo o que se fala sobre inteligência artificial está correto. Clique para revelar a resposta.</p></div>
+    <div class="myths-grid">
+      <button class="myth-card" type="button"><span class="myth-label">MITO OU VERDADE?</span><strong>A IA sempre fornece respostas corretas.</strong><span class="myth-answer">MITO. Sistemas de IA podem errar, inventar informações ou interpretar mal uma pergunta.</span><span class="reveal-hint">Clique para revelar</span></button>
+      <button class="myth-card" type="button"><span class="myth-label">MITO OU VERDADE?</span><strong>A IA pode ajudar a analisar imagens médicas.</strong><span class="myth-answer">VERDADE. Ela pode apoiar profissionais, mas não substitui avaliação e decisão médica.</span><span class="reveal-hint">Clique para revelar</span></button>
+      <button class="myth-card" type="button"><span class="myth-label">MITO OU VERDADE?</span><strong>Toda inteligência artificial funciona do mesmo jeito.</strong><span class="myth-answer">MITO. Existem diferentes técnicas, modelos e finalidades.</span><span class="reveal-hint">Clique para revelar</span></button>
+      <button class="myth-card" type="button"><span class="myth-label">MITO OU VERDADE?</span><strong>As pessoas precisam verificar conteúdos gerados por IA.</strong><span class="myth-answer">VERDADE. Conferir fontes e informações é parte do uso responsável.</span><span class="reveal-hint">Clique para revelar</span></button>
+      <button class="myth-card" type="button"><span class="myth-label">MITO OU VERDADE?</span><strong>Uma IA tem sentimentos humanos como uma pessoa.</strong><span class="myth-answer">MITO. Sistemas podem simular conversas sobre emoções, mas isso não demonstra que sintam como seres humanos.</span><span class="reveal-hint">Clique para revelar</span></button>
+      <button class="myth-card" type="button"><span class="myth-label">MITO OU VERDADE?</span><strong>A IA pode ser útil na agricultura.</strong><span class="myth-answer">VERDADE. Pode ajudar a analisar plantações, imagens e dados ambientais.</span><span class="reveal-hint">Clique para revelar</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="section alternate" id="linha-tempo">
+  <div class="container">
+    <div class="section-heading"><span class="tag">08 • HISTÓRIA</span><h2>Linha do tempo da IA</h2><p>Alguns marcos importantes na história da inteligência artificial.</p></div>
+    <div class="timeline">
+      <article class="timeline-item"><span>1950</span><div><h3>Uma pergunta importante</h3><p>Alan Turing publica uma reflexão sobre máquinas e inteligência, propondo um teste que ficou conhecido como Teste de Turing.</p></div></article>
+      <article class="timeline-item"><span>1956</span><div><h3>O nome ganha força</h3><p>O encontro de Dartmouth ajudou a estabelecer a inteligência artificial como área de pesquisa.</p></div></article>
+      <article class="timeline-item"><span>Décadas de 1980 e 1990</span><div><h3>Novas aplicações</h3><p>Sistemas especialistas e avanços em aprendizado de máquina ampliaram as pesquisas e aplicações.</p></div></article>
+      <article class="timeline-item"><span>2012</span><div><h3>Avanço no reconhecimento de imagens</h3><p>Redes neurais profundas alcançaram resultados marcantes em competições de reconhecimento visual.</p></div></article>
+      <article class="timeline-item"><span>2016</span><div><h3>IA vence no Go</h3><p>O sistema AlphaGo venceu o campeão Lee Sedol em uma série histórica de partidas de Go.</p></div></article>
+      <article class="timeline-item"><span>2020 em diante</span><div><h3>IA generativa se populariza</h3><p>Modelos capazes de gerar textos, imagens, áudio e outros conteúdos passam a ser usados por muitas pessoas.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="etica">
+  <div class="container">
+    <div class="section-heading"><span class="tag">09 • RESPONSABILIDADE</span><h2>Ética e segurança</h2><p>Usar inteligência artificial também exige cuidado, respeito e pensamento crítico.</p></div>
+    <div class="ethics-grid">
+      <article class="ethics-card"><span>01</span><h3>Privacidade</h3><p>Não compartilhe senhas, endereço, documentos ou dados pessoais em ferramentas sem necessidade e autorização.</p></article>
+      <article class="ethics-card"><span>02</span><h3>Verificação</h3><p>Compare respostas com fontes confiáveis. Uma resposta bem escrita não é garantia de que esteja correta.</p></article>
+      <article class="ethics-card"><span>03</span><h3>Autoria</h3><p>Não apresente conteúdo gerado por IA como se fosse inteiramente seu. Siga as regras da escola e informe quando usar a ferramenta.</p></article>
+      <article class="ethics-card"><span>04</span><h3>Preconceitos</h3><p>Dados e decisões podem conter vieses. Questione resultados injustos e observe quem pode ser prejudicado.</p></article>
+      <article class="ethics-card"><span>05</span><h3>Segurança</h3><p>Desconfie de imagens, áudios e mensagens suspeitas. Confirme informações importantes por outros canais.</p></article>
+      <article class="ethics-card"><span>06</span><h3>Responsabilidade humana</h3><p>As decisões importantes precisam de avaliação humana, especialmente quando afetam pessoas.</p></article>
+    </div>
+    <div class="tip-box"><strong>Regra de ouro:</strong> use a IA como apoio para aprender e pensar, não como substituta da sua própria análise.</div>
+  </div>
+</section>
+
+<section class="section alternate" id="profissoes">
+  <div class="container">
+    <div class="section-heading"><span class="tag">10 • CARREIRAS</span><h2>Profissões e o futuro do trabalho</h2><p>A IA está mudando tarefas em diferentes áreas e criando novas possibilidades profissionais.</p></div>
+    <div class="cards">
+      <article class="info-card"><span class="number">01</span><h3>Engenharia de IA</h3><p>Desenvolve e integra sistemas inteligentes para resolver problemas.</p></article>
+      <article class="info-card"><span class="number">02</span><h3>Ciência de Dados</h3><p>Analisa conjuntos de dados para encontrar padrões e apoiar decisões.</p></article>
+      <article class="info-card"><span class="number">03</span><h3>Segurança Digital</h3><p>Ajuda a proteger sistemas, redes e informações contra ameaças.</p></article>
+      <article class="info-card"><span class="number">04</span><h3>Design e Criatividade</h3><p>Combina pensamento visual, comunicação e ferramentas digitais.</p></article>
+      <article class="info-card"><span class="number">05</span><h3>Educação</h3><p>Professores e especialistas podem usar tecnologia para apoiar a aprendizagem.</p></article>
+      <article class="info-card"><span class="number">06</span><h3>Saúde</h3><p>Profissionais de saúde podem trabalhar com ferramentas de análise e apoio.</p></article>
+      <article class="info-card"><span class="number">07</span><h3>Robótica</h3><p>Projeta, programa e mantém máquinas e sistemas automatizados.</p></article>
+      <article class="info-card"><span class="number">08</span><h3>Ética em tecnologia</h3><p>Estuda impactos sociais, direitos e responsabilidades no desenvolvimento tecnológico.</p></article>
+    </div>
+    <p class="section-note">A tecnologia transforma tarefas, mas criatividade, comunicação, colaboração e pensamento crítico continuam importantes.</p>
+  </div>
+</section>
+
+<section class="section" id="desafios">
+  <div class="container">
+    <div class="section-heading"><span class="tag">11 • COLOQUE EM PRÁTICA</span><h2>Desafios de conhecimento</h2><p>Leia cada situação e escolha a atitude mais responsável.</p></div>
+    <div class="challenge-box" id="challengeBox">
+      <div class="quiz-header"><span id="challengeCounter">Desafio 1 de 5</span><span id="challengeScore">Acertos: 0</span></div>
+      <div class="progress-track"><div id="challengeProgress"></div></div>
+      <h3 id="challengeQuestion">Carregando desafio...</h3>
+      <div id="challengeAnswers" class="answers"></div>
+      <div id="challengeFeedback" class="feedback" aria-live="polite"></div>
+      <button id="challengeNext" class="btn primary next-btn" disabled>Próximo desafio</button>
+      <div id="challengeResult" hidden><h3 id="challengeResultTitle">Resultado</h3><p id="challengeResultText"></p><div class="final-score" id="challengeFinalScore">0/5</div><button id="challengeRestart" class="btn primary">Tentar novamente</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alternate" id="faq">
+  <div class="container">
+    <div class="section-heading"><span class="tag">12 • DÚVIDAS</span><h2>Perguntas frequentes</h2><p>Respostas rápidas para dúvidas comuns sobre inteligência artificial.</p></div>
+    <div class="faq-list">
+      <details><summary>O que é inteligência artificial?</summary><p>É uma área da computação que desenvolve sistemas capazes de realizar tarefas que normalmente exigem habilidades como reconhecer padrões, compreender linguagem ou tomar decisões com base em dados.</p></details>
+      <details><summary>A IA pensa como uma pessoa?</summary><p>Não da mesma maneira. Sistemas de IA processam dados e produzem resultados por meio de modelos computacionais. Isso não significa que tenham consciência ou experiências humanas.</p></details>
+      <details><summary>A inteligência artificial pode errar?</summary><p>Sim. Pode interpretar mal uma pergunta, usar dados incompletos ou gerar informações falsas. Por isso, é importante verificar as respostas.</p></details>
+      <details><summary>É seguro colocar meus dados em uma IA?</summary><p>Evite inserir senhas, documentos, endereço, dados pessoais ou informações privadas. Leia as regras de privacidade e peça orientação a um adulto ou responsável quando necessário.</p></details>
+      <details><summary>A IA vai acabar com todas as profissões?</summary><p>Não é possível afirmar isso. A tecnologia pode automatizar algumas tarefas, transformar profissões e criar novas atividades. Aprender e desenvolver habilidades continua importante.</p></details>
+      <details><summary>Como posso usar IA para estudar?</summary><p>Você pode pedir explicações, exemplos e perguntas de revisão. Use as respostas como apoio, confira as informações e faça seu próprio trabalho.</p></details>
     </div>
   </div>
 </section>
 
 <section class="section" id="quiz">
   <div class="container">
-    <div class="section-heading">
-      <span class="tag">05 • DESAFIO</span>
-      <h2>Teste seus conhecimentos</h2>
-      <p>Responda às 10 perguntas e descubra quanto você aprendeu.</p>
-    </div>
-
+    <div class="section-heading"><span class="tag">13 • TESTE SEU CONHECIMENTO</span><h2>Quiz de inteligência artificial</h2><p>Responda às 10 perguntas e descubra quanto aprendeu.</p></div>
     <div class="quiz-box">
-      <div class="quiz-header">
-        <span id="questionCounter">Pergunta 1 de 10</span>
-        <span id="scoreLabel">Acertos: 0</span>
-      </div>
-
+      <div class="quiz-header"><span id="questionCounter">Pergunta 1 de 10</span><span id="scoreLabel">Acertos: 0</span></div>
       <div class="progress-track"><div id="progressBar"></div></div>
-
       <div id="quizContent">
         <h3 id="questionText">Carregando pergunta...</h3>
         <div id="answers" class="answers"></div>
         <div id="feedback" class="feedback" aria-live="polite"></div>
         <button id="nextQuestion" class="btn primary next-btn" disabled>Próxima pergunta</button>
       </div>
-
-      <div id="quizResult" hidden>
-        <h3 id="resultTitle">Resultado</h3>
-        <p id="resultText"></p>
-        <div class="final-score" id="finalScore">0/10</div>
-        <button id="restartQuiz" class="btn primary">Refazer quiz</button>
-      </div>
+      <div id="quizResult" hidden><h3 id="resultTitle">Resultado</h3><p id="resultText"></p><div class="final-score" id="finalScore">0/10</div><button id="restartQuiz" class="btn primary">Refazer quiz</button></div>
     </div>
   </div>
 </section>
 
 <section class="section alternate" id="sobre">
   <div class="container about-box">
-    <span class="tag">06 • NOSSO PROJETO</span>
+    <span class="tag">14 • NOSSO PROJETO</span>
     <h2>Sobre o IA na Prática</h2>
     <p>O IA na Prática é um projeto educativo criado para apresentar a inteligência artificial de forma simples, acessível e interessante.</p>
-    <p>Nosso objetivo é mostrar como essa tecnologia funciona, onde está presente e quais oportunidades e desafios ela traz para a sociedade.</p>
+    <p>O objetivo é mostrar como essa tecnologia funciona, onde está presente e quais oportunidades e desafios ela traz para a sociedade.</p>
     <div class="about-highlight">Tecnologia é conhecimento. Conhecimento transforma o futuro.</div>
     <p class="teachers">Projeto desenvolvido na eletiva IA na Prática.<br>Professoras: Carol e Letícia.</p>
   </div>
 </section>
-
 </main>
 
-<footer>
-  <div class="container footer-content">
-    <a href="#inicio" class="logo"><span>IA</span> NA PRÁTICA</a>
-    <p>Aprender hoje para compreender o amanhã.</p>
-    <small>Projeto educativo • 2026</small>
-  </div>
-</footer>
-
-<div id="toast" class="toast" role="status"></div>
-
+<footer><div class="container footer-content"><a href="#inicio" class="logo"><span>IA</span> NA PRÁTICA</a><p>Aprender hoje para compreender o amanhã.</p><small>Projeto educativo • 2026</small></div></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<button class="back-top" id="backTop" aria-label="Voltar ao topo">↑</button>
 </body>
 </html>
